@@ -3,7 +3,7 @@
     "name": "M/V Galapagos George",
     "baseUrl": "https://galapagos-george.vercel.app",
     "brand": "Galapagos George Cruises",
-    "disclaimer": "Prototype built for a technical case study. The M/V Galapagos George is a fictional vessel; prices, dates and ship data are illustrative."
+    "disclaimer": "Prototype built for a technical case study. The M/V Galapagos George is a fictional vessel; prices, dates and ship data are illustrative. Photographs are by their credited authors under Creative Commons licenses and do not depict this vessel or its operator."
   },
   "page": {
     "slug": "itineraries/8-day-galapagos-cruise-western-islands",
@@ -26,10 +26,22 @@
       }
     ],
     "heroImage": {
-      "src": "/images/hero-western-islands.webp",
-      "alt": "Marine iguanas resting on black lava rocks at Espinoza Point, Fernandina Island, with the volcanic coast of Isabela in the background",
-      "width": 1600,
-      "height": 900
+      "name": "hero-bartolome",
+      "src": "/images/hero-bartolome-1920.webp",
+      "widths": [
+        1920,
+        1200,
+        800
+      ],
+      "alt": "Panoramic view from the Bartolomé summit over Pinnacle Rock, the twin golden beaches and the volcanic cones of Santiago Island under a clear sky",
+      "width": 1920,
+      "height": 1280,
+      "credit": {
+        "artist": "kuhnmi",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Bartolome_Island,_Galapagos_(50122421803).jpg",
+        "title": "Bartolome Island, Galapagos (50122421803).jpg"
+      }
     }
   },
   "trip": {
@@ -88,10 +100,21 @@
         "Darwin's finches"
       ],
       "image": {
-        "src": "/images/day-1-santa-cruz-highlands.webp",
-        "alt": "Giant tortoise walking through green highland vegetation on Santa Cruz Island",
-        "width": 800,
-        "height": 500
+        "name": "day-1-santa-cruz-tortoise",
+        "src": "/images/day-1-santa-cruz-tortoise-1600.webp",
+        "widths": [
+          1600,
+          800
+        ],
+        "alt": "Galapagos giant tortoise grazing in the lush green grass of the Santa Cruz highlands",
+        "width": 1600,
+        "height": 1067,
+        "credit": {
+          "artist": "Bernard Gagnon",
+          "license": "CC BY-SA 3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Santa_Cruz_giant_tortoise_01.jpg",
+          "title": "Santa Cruz giant tortoise 01.jpg"
+        }
       },
       "sites": [
         {
@@ -126,10 +149,21 @@
         "Green sea turtle"
       ],
       "image": {
-        "src": "/images/day-2-fernandina-espinoza.webp",
-        "alt": "Flightless cormorant drying its stunted wings on the lava shore of Espinoza Point, Fernandina Island",
-        "width": 800,
-        "height": 500
+        "name": "day-2-fernandina-marine-iguana",
+        "src": "/images/day-2-fernandina-marine-iguana-1600.webp",
+        "widths": [
+          1600,
+          800
+        ],
+        "alt": "Two marine iguanas basking on moss-covered lava at Espinoza Point, Fernandina Island, with the sea behind them",
+        "width": 1600,
+        "height": 1071,
+        "credit": {
+          "artist": "putneymark",
+          "license": "CC BY-SA 2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Marine_Iguana,_Fernandina,_Punta_Espinosa.jpg",
+          "title": "Marine Iguana, Fernandina, Punta Espinosa.jpg"
+        }
       },
       "sites": [
         {
@@ -163,10 +197,21 @@
         "Blue-footed booby"
       ],
       "image": {
-        "src": "/images/day-3-tagus-cove.webp",
-        "alt": "Kayakers paddling below the steep tuff walls of Tagus Cove on Isabela Island",
-        "width": 800,
-        "height": 500
+        "name": "day-3-tagus-cove",
+        "src": "/images/day-3-tagus-cove-1600.webp",
+        "widths": [
+          1600,
+          800
+        ],
+        "alt": "Blue-footed booby perched on a rock in the calm water of Tagus Cove, below the tuff cliffs of Isabela Island",
+        "width": 1600,
+        "height": 1067,
+        "credit": {
+          "artist": "David Broad",
+          "license": "CC BY 3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Blue-footed_booby,_Tagus_Cove,_Isabela_Island,_Galapagos_-_panoramio.jpg",
+          "title": "Blue-footed booby, Tagus Cove, Isabela Island, Galapagos - panoramio.jpg"
+        }
       },
       "sites": [
         {
@@ -200,10 +245,21 @@
         "Brown pelican"
       ],
       "image": {
-        "src": "/images/day-4-moreno-point.webp",
-        "alt": "Flamingos feeding in a lagoon surrounded by black lava at Moreno Point, Isabela Island",
-        "width": 800,
-        "height": 500
+        "name": "day-4-moreno-point-flamingo",
+        "src": "/images/day-4-moreno-point-flamingo-1600.webp",
+        "widths": [
+          1600,
+          800
+        ],
+        "alt": "American flamingo standing on one leg in a brackish lagoon on Isabela Island",
+        "width": 1600,
+        "height": 1067,
+        "credit": {
+          "artist": "E bailey",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:American_flamingo_in_Gal%C3%A1pagos_(Phoenicopterus_ruber).jpg",
+          "title": "American flamingo in Galápagos (Phoenicopterus ruber).jpg"
+        }
       },
       "sites": [
         {
@@ -237,10 +293,21 @@
         "Sea lion"
       ],
       "image": {
-        "src": "/images/day-5-rabida-red-beach.webp",
-        "alt": "Sea lions resting on the red sand beach of Rábida Island with cactus-covered cliffs behind",
-        "width": 800,
-        "height": 500
+        "name": "day-5-rabida-red-beach",
+        "src": "/images/day-5-rabida-red-beach-1600.webp",
+        "widths": [
+          1600,
+          800
+        ],
+        "alt": "The red sand beach and saltwater lagoon of Rábida Island seen from the trail, with a ship anchored offshore",
+        "width": 1600,
+        "height": 1067,
+        "credit": {
+          "artist": "Ekki3",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:318_Rabida_-_lake_and_red_beach.jpg",
+          "title": "318 Rabida - lake and red beach.jpg"
+        }
       },
       "sites": [
         {
@@ -274,10 +341,21 @@
         "Galapagos hawk"
       ],
       "image": {
-        "src": "/images/day-6-bartolome-pinnacle-rock.webp",
-        "alt": "View from the Bartolomé summit over Pinnacle Rock, the twin beaches and Santiago Island",
-        "width": 800,
-        "height": 500
+        "name": "day-6-bartolome-pinnacle-rock",
+        "src": "/images/day-6-bartolome-pinnacle-rock-1600.webp",
+        "widths": [
+          1600,
+          800
+        ],
+        "alt": "Pinnacle Rock and the sandy isthmus of Bartolomé Island seen from the summit trail",
+        "width": 1600,
+        "height": 1026,
+        "credit": {
+          "artist": "Cayambe",
+          "license": "CC BY-SA 3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Island_Pinnacle_Rock.jpg",
+          "title": "Bartolomé Island Pinnacle Rock.jpg"
+        }
       },
       "sites": [
         {
@@ -311,10 +389,21 @@
         "Great blue heron"
       ],
       "image": {
-        "src": "/images/day-7-charles-darwin-station.webp",
-        "alt": "Young giant tortoises in a breeding corral at the Charles Darwin Research Station, Puerto Ayora",
-        "width": 800,
-        "height": 500
+        "name": "day-7-darwin-station-tortoise",
+        "src": "/images/day-7-darwin-station-tortoise-1600.webp",
+        "widths": [
+          1600,
+          800
+        ],
+        "alt": "Giant tortoise resting in the shade at the Charles Darwin Research Station breeding center, Puerto Ayora",
+        "width": 1600,
+        "height": 1200,
+        "credit": {
+          "artist": "Kaldari",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Diego_at_the_Charles_Darwin_Research_Station_01.jpg",
+          "title": "Diego at the Charles Darwin Research Station 01.jpg"
+        }
       },
       "sites": [
         {
@@ -347,10 +436,21 @@
         "Swallow-tailed gull"
       ],
       "image": {
-        "src": "/images/day-8-north-seymour-frigatebird.webp",
-        "alt": "Male magnificent frigatebird displaying its inflated red throat pouch on North Seymour Island",
-        "width": 800,
-        "height": 500
+        "name": "day-8-north-seymour-frigatebird",
+        "src": "/images/day-8-north-seymour-frigatebird-1600.webp",
+        "widths": [
+          1600,
+          800
+        ],
+        "alt": "Male magnificent frigatebird with its red throat pouch inflated, perched in the low scrub of North Seymour Island",
+        "width": 1600,
+        "height": 1060,
+        "credit": {
+          "artist": "Andrew Turner",
+          "license": "CC BY 2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Fregata_magnificens_-Galapagos,_Ecuador_-male-8.jpg",
+          "title": "Fregata magnificens -Galapagos, Ecuador -male-8.jpg"
+        }
       },
       "sites": [
         {
@@ -778,5 +878,143 @@
         ]
       }
     ]
-  }
+  },
+  "ship": {
+    "name": "M/V Galapagos George",
+    "intro": "A first-class expedition ship built for the archipelago: small enough to reach the western visitor sites, large enough to carry a doctor, a naturalist team and the comforts that make eight days at sea feel effortless.",
+    "image": {
+      "name": "ship-isabela-volcano",
+      "src": "/images/ship-isabela-volcano-1600.webp",
+      "widths": [
+        1600,
+        800
+      ],
+      "alt": "Expedition ship anchored below the ochre volcanic slopes of Isabela Island at dusk",
+      "width": 1600,
+      "height": 1070,
+      "credit": {
+        "artist": "Adavyd",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Boats_near_Isabela_Island_Gal%C3%A1pagos_Ecuador_DSC00333.JPG",
+        "title": "Boats near Isabela Island Galápagos Ecuador DSC00333.JPG"
+      }
+    },
+    "facts": [
+      {
+        "label": "Guests",
+        "value": "100",
+        "note": "in 50 outside cabins"
+      },
+      {
+        "label": "Decks",
+        "value": "4",
+        "note": "with elevator"
+      },
+      {
+        "label": "Guides",
+        "value": "1 : 16",
+        "note": "Galapagos National Park licensed"
+      },
+      {
+        "label": "Dining",
+        "value": "2",
+        "note": "restaurant and al fresco grill"
+      }
+    ],
+    "amenities": [
+      "Sun deck with panoramic lounge and bar",
+      "Fine dining with Ecuadorian and international menus",
+      "Snorkeling gear, wetsuits, kayaks and glass-bottom boat",
+      "Doctor on board and stabilizers for a smoother ride",
+      "Library, lecture lounge and daily naturalist briefings",
+      "Single cabins without supplement on selected dates"
+    ]
+  },
+  "wildlife": [
+    {
+      "name": "wild-flightless-cormorant",
+      "src": "/images/wild-flightless-cormorant-900.webp",
+      "widths": [
+        900
+      ],
+      "alt": "Flightless cormorant drying its stunted wings on a lava rock",
+      "width": 900,
+      "height": 756,
+      "credit": {
+        "artist": "Charles J. Sharp",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Flightless_cormorant_(Phalacrocorax_harrisi)_drying_wings.jpg",
+        "title": "Flightless cormorant (Phalacrocorax harrisi) drying wings.jpg"
+      },
+      "caption": "Flightless cormorant"
+    },
+    {
+      "name": "wild-blue-footed-booby",
+      "src": "/images/wild-blue-footed-booby-900.webp",
+      "widths": [
+        900
+      ],
+      "alt": "Blue-footed booby standing on dark lava at Las Bachas, Santa Cruz",
+      "width": 900,
+      "height": 603,
+      "credit": {
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Piquero_patiazul_(Sula_nebouxii),_Las_Bachas,_isla_Santa_Cruz,_islas_Gal%C3%A1pagos,_Ecuador,_2015-07-23,_DD_09.jpg",
+        "title": "Piquero patiazul (Sula nebouxii), Las Bachas, isla Santa Cruz, islas Galápagos, Ecuador, 2015-07-23, DD 09.jpg"
+      },
+      "caption": "Blue-footed booby"
+    },
+    {
+      "name": "wild-galapagos-penguin",
+      "src": "/images/wild-galapagos-penguin-900.webp",
+      "widths": [
+        900
+      ],
+      "alt": "Galapagos penguin standing on a barnacle-covered rock on Fernandina Island",
+      "width": 900,
+      "height": 615,
+      "credit": {
+        "artist": "Judy Gallagher",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:189_365_Galapagos_Penguin_-_Spheniscus_mendiculus,_Fernandina_Island,_Galapagos,_Ecuador,_July_8,_2021_(51329133046).jpg",
+        "title": "189 365 Galapagos Penguin - Spheniscus mendiculus, Fernandina Island, Galapagos, Ecuador, July 8, 2021 (51329133046).jpg"
+      },
+      "caption": "Galapagos penguin"
+    },
+    {
+      "name": "wild-sea-lions",
+      "src": "/images/wild-sea-lions-900.webp",
+      "widths": [
+        900
+      ],
+      "alt": "Two Galapagos sea lions on a sandy beach on Isabela Island",
+      "width": 900,
+      "height": 600,
+      "credit": {
+        "artist": "Charles J. Sharp",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Gal%C3%A1pagos_sea_lions_Isabela.jpg",
+        "title": "Galápagos sea lions Isabela.jpg"
+      },
+      "caption": "Galapagos sea lion"
+    },
+    {
+      "name": "wild-galapagos-hawk",
+      "src": "/images/wild-galapagos-hawk-900.webp",
+      "widths": [
+        900
+      ],
+      "alt": "Galapagos hawk perched on a rock against a blue sky",
+      "width": 900,
+      "height": 600,
+      "credit": {
+        "artist": "Bernard Gagnon",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Galapagos_hawk_01.jpg",
+        "title": "Galapagos hawk 01.jpg"
+      },
+      "caption": "Galapagos hawk"
+    }
+  ]
 }

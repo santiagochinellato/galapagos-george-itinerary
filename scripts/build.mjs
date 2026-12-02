@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const data = JSON.parse(readFileSync(join(root, 'data', 'itinerary.json'), 'utf8'));
-const { site, page, trip, days, faqs, map } = data;
+const { site, page, trip, days, faqs, map, ship, wildlife } = data;
 // Production URL: explicit SITE_URL wins, then Vercel's own production URL, then the JSON default.
 site.baseUrl = (process.env.SITE_URL
   || (process.env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL)
@@ -117,7 +117,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [webPage, breadcrum
 const jsonLdText = JSON.stringify(jsonLd, null, 2).replace(/</g, '\\u003c');
 
 // ---------- Route map (inline SVG generated from the day coordinates) ----------
-const W = 640, H = 540;
+const W = 640, H = 500;
 const { lonMin, lonMax, latMin, latMax } = map.bounds;
 const px = (lon) => ((lon - lonMin) / (lonMax - lonMin)) * W;
 const py = (lat) => ((latMax - lat) / (latMax - latMin)) * H;
@@ -143,53 +143,67 @@ const islandsSvg = map.islands.map((is) => {
   const label = labelled.has(is.name) ? `<text class="map__label" x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}">${esc(is.name)}</text>` : '';
   return poly + label;
 }).join('\n      ');
-const routePts = days.flatMap((d) => d.sites.map((s) => [s.lon, s.lat]));
-const routePath = 'M ' + routePts.map(([lo, la]) => pt(lo, la)).join(' L ');
+// One route segment per day (from the previous day's last site through this day's sites) so the
+// voyage can be highlighted progressively as the reader scrolls through the itinerary.
+let prev = null;
+const segmentsSvg = days.map((d) => {
+  const pts = [...(prev ? [prev] : []), ...d.sites.map((s) => [s.lon, s.lat])];
+  prev = pts[pts.length - 1];
+  return `<path class="map__seg" data-day="${d.day}" d="M ${pts.map(([lo, la]) => pt(lo, la)).join(' L ')}" />`;
+}).join('\n      ');
 const markersSvg = days.map((d) => {
   const s = d.sites[d.markerSite || 0];
-  return `<g class="map__marker"><circle cx="${px(s.lon).toFixed(1)}" cy="${py(s.lat).toFixed(1)}" r="11" /><text x="${px(s.lon).toFixed(1)}" y="${(py(s.lat) + 3.5).toFixed(1)}">${d.day}</text></g>`;
+  const x = px(s.lon).toFixed(1), y = py(s.lat).toFixed(1);
+  return `<a class="map__marker" data-day="${d.day}" href="#day-${d.day}" aria-label="Day ${d.day}: ${esc(d.title)}"><circle class="map__halo" cx="${x}" cy="${y}" r="18" /><circle cx="${x}" cy="${y}" r="11" /><text x="${x}" y="${(+y + 3.8).toFixed(1)}">${d.day}</text></a>`;
 }).join('\n      ');
-const mapSvg = `<svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="map-title map-desc" xmlns="http://www.w3.org/2000/svg">
-      <title id="map-title">Route map of the 8-day western and central islands itinerary</title>
-      <desc id="map-desc">Simplified map of the Galapagos archipelago. The route starts at Baltra, crosses to Isabela and Fernandina in the west, returns along Santiago, Rábida and Bartolomé, and ends at Santa Cruz and North Seymour. Numbered markers show where each day begins.</desc>
+const mapSvg = `<svg class="map" viewBox="0 0 ${W} ${H}" role="group" aria-labelledby="map-title map-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="map-title">Interactive route map of the 8-day western and central islands itinerary</title>
+      <desc id="map-desc">Simplified map of the Galapagos archipelago. The route starts at Baltra, crosses to Isabela and Fernandina in the west, returns along Santiago, Rábida and Bartolomé, and ends at Santa Cruz and North Seymour. Each numbered marker is a link to that day of the itinerary.</desc>
       <line class="map__equator" x1="0" y1="${py(0).toFixed(1)}" x2="${W}" y2="${py(0).toFixed(1)}" />
       <text class="map__equator-label" x="${W - 8}" y="${(py(0) - 6).toFixed(1)}">Equator 0°</text>
       <g class="map__islands">
       ${islandsSvg}
       </g>
-      <path class="map__route" d="${routePath}" />
+      <g class="map__route">
+      ${segmentsSvg}
+      </g>
+      <g class="map__markers">
       ${markersSvg}
+      </g>
     </svg>`;
 
 // ---------- HTML partials ----------
-const img = (im, opts = {}) => `<img src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.width}" height="${im.height}"${opts.eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"'}>`;
+// Responsive image: srcset from the pre-rendered widths, explicit dimensions to avoid layout shift.
+const img = (im, { eager = false, sizes = '100vw', cls = '' } = {}) => {
+  const widths = im.widths || [];
+  const base = im.src.replace(/-\d+\.webp$/, '');
+  const srcset = widths.length > 1 ? ` srcset="${widths.map((w) => `${base}-${w}.webp ${w}w`).join(', ')}" sizes="${sizes}"` : '';
+  return `<img src="${esc(im.src)}"${srcset} alt="${esc(im.alt)}" width="${im.width}" height="${im.height}"${cls ? ` class="${cls}"` : ''}${eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"'}>`;
+};
 
-// Accordions follow the Modern Web Guidance "custom accordion" pattern: the trigger
-// button lives inside the heading (so headings survive JAWS/TalkBack), the panel
-// follows the heading and hides with hidden="until-found" so find-in-page and
-// search engines still reach the text. Days start open; FAQs start closed.
 const dayHtml = (d) => `
-        <article class="day reveal" id="day-${d.day}">
-          <p class="day__num" aria-hidden="true">${pad(d.day)}</p>
-          <div class="day__card">
+        <article class="day" id="day-${d.day}" data-day="${d.day}">
+          <figure class="day__media">
+            ${img(d.image, { sizes: '(min-width: 64rem) 55vw, 100vw' })}
+            <figcaption class="day__num" aria-hidden="true"><span>Day</span>${pad(d.day)}</figcaption>
+          </figure>
+          <div class="day__text">
             <p class="kicker">${esc(d.island)} <span class="dot" aria-hidden="true">·</span> ${esc(d.theme)}</p>
-            <h3 class="day__title"><button type="button" class="acc-trigger" aria-expanded="true" aria-controls="day-${d.day}-panel"><span class="visually-hidden">Day ${d.day}: </span>${esc(d.title)}<span class="acc-icon" aria-hidden="true"></span></button></h3>
-            <div class="day__body acc-panel" id="day-${d.day}-panel">
-              <figure class="day__figure">${img(d.image)}<figcaption>${esc(d.image.alt)}</figcaption></figure>
-              <div class="day__text">
-                <p class="day__lead">${esc(d.summary)}</p>
-                <h4 class="label">Activities</h4>
-                <ul class="day__list">${d.activities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
-                <h4 class="label">Wildlife to look for</h4>
-                <ul class="tags" aria-label="Wildlife on day ${d.day}">${d.wildlife.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>
-                <p class="day__sites label">Landing sites: ${d.sites.map((s) => esc(s.name)).join(' · ')}</p>
-              </div>
-            </div>
+            <h3 class="day__title"><span class="visually-hidden">Day ${d.day}: </span>${esc(d.title)}</h3>
+            <p class="day__lead">${esc(d.summary)}</p>
+            <h4 class="label">Activities</h4>
+            <ul class="day__list">${d.activities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+            <h4 class="label">Wildlife to look for</h4>
+            <ul class="tags" aria-label="Wildlife on day ${d.day}">${d.wildlife.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>
+            <p class="day__sites">Landing sites: ${d.sites.map((s) => esc(s.name)).join(' · ')}</p>
           </div>
         </article>`;
 
+const dayNavHtml = (d) => `
+            <li><a class="daynav__item" href="#day-${d.day}" data-day="${d.day}"><span class="daynav__num">${pad(d.day)}</span><span class="daynav__text"><span class="daynav__title">${esc(d.title)}</span><span class="daynav__island">${esc(d.island)}</span></span></a></li>`;
+
 const faqHtml = (f, i) => `
-        <div class="faq reveal" id="faq-${i + 1}">
+        <div class="faq" id="faq-${i + 1}">
           <h3 class="faq__q"><button type="button" class="acc-trigger" aria-expanded="false" aria-controls="faq-${i + 1}-panel"><span class="faq__num" aria-hidden="true">${pad(i + 1)}</span><span class="faq__text">${esc(f.question)}</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
           <div class="faq__a acc-panel" id="faq-${i + 1}-panel" hidden="until-found"><p>${esc(f.answer)}</p></div>
         </div>`;
@@ -200,6 +214,11 @@ const breadcrumbHtml = `
           ? `<li aria-current="page">${esc(b.name)}</li>`
           : `<li><a href="${esc(b.path)}">${esc(b.name)}</a></li>`).join('')}</ol>
       </nav>`;
+
+// Photo credits (Creative Commons attribution), deduplicated by image.
+const allImages = [page.heroImage, ...days.map((d) => d.image), ship.image, ...wildlife];
+const credits = [...new Map(allImages.map((im) => [im.name, im])).values()]
+  .map((im) => `<li><a href="${esc(im.credit.source)}" rel="noopener">${esc(im.credit.title.replace(/\.(jpe?g|JPG)$/, ''))}</a> by ${esc(im.credit.artist || 'unknown')}, ${esc(im.credit.license)}</li>`).join('');
 
 // H1 with the itinerary name in italic for rhythm; the text content is unchanged.
 const h1Html = esc(page.h1).replace('Western &amp; Central Islands', '<em>Western &amp; Central Islands</em>');
@@ -227,11 +246,11 @@ const html = `<!DOCTYPE html>
   <meta name="twitter:title" content="${esc(page.title)}">
   <meta name="twitter:description" content="${esc(page.metaDescription)}">
   <meta name="twitter:image" content="${abs(page.heroImage.src)}">
-  <meta name="theme-color" content="#101b1e">
+  <meta name="theme-color" content="#092e32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-sans-latin.woff2" crossorigin>
-  <link rel="preload" as="image" href="${esc(page.heroImage.src)}" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/cormorant-garamond-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-latin.woff2" crossorigin>
+  <link rel="preload" as="image" imagesrcset="${page.heroImage.widths.map((w) => `/images/${page.heroImage.name}-${w}.webp ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/styles.css?v=${ver}">
   <noscript><style>.acc-panel[hidden]{display:block}.acc-icon{display:none}</style></noscript>
   <script type="application/ld+json">
@@ -248,7 +267,7 @@ ${jsonLdText}
           <li><a href="/the-ship/">The Ship</a></li>
           <li><a href="/itineraries/" aria-current="true">Itineraries</a></li>
           <li><a href="/blog/">Journal</a></li>
-          <li><a class="btn btn--line" href="#request-quote">Request a quote</a></li>
+          <li><a class="btn btn--line" href="#request-quote">Check availability</a></li>
         </ul>
       </nav>
     </div>
@@ -256,23 +275,18 @@ ${jsonLdText}
 
   <main id="main">
     <section class="hero" aria-labelledby="page-title">
-      <div class="wrap hero__grid">
-        <div class="hero__text">${breadcrumbHtml}
-          <p class="eyebrow">Expedition itinerary <span class="dot" aria-hidden="true">·</span> ${esc(trip.shipType)}</p>
-          <h1 id="page-title">${h1Html}</h1>
-          <p class="hero__intro">${esc(page.intro)}</p>
-          <div class="hero__cta">
-            <a class="btn btn--lava" href="#request-quote">Request a quote</a>
-            <a class="link-arrow" href="#itinerary">See the day-by-day itinerary</a>
-          </div>
-        </div>
-        <div class="hero__media">
-          ${img(page.heroImage, { eager: true })}
-          <p class="hero__numeral" aria-hidden="true"><span>${pad(trip.durationDays)}</span><small>days<br>${trip.durationDays - 1} nights</small></p>
+      <div class="hero__media">${img(page.heroImage, { eager: true, sizes: '100vw' })}</div>
+      <div class="wrap hero__content">${breadcrumbHtml}
+        <p class="eyebrow">Expedition itinerary <span class="dot" aria-hidden="true">·</span> ${trip.durationDays} days / ${trip.durationDays - 1} nights</p>
+        <h1 id="page-title">${h1Html}</h1>
+        <p class="hero__intro">${esc(page.intro)}</p>
+        <div class="hero__cta">
+          <a class="btn btn--copper" href="#request-quote">Check availability</a>
+          <a class="link-arrow" href="#itinerary">Explore the journey</a>
         </div>
       </div>
-      <div class="wrap">
-        <dl class="facts">
+      <div class="hero__facts">
+        <dl class="facts wrap">
           <div><dt>Embark</dt><dd>${esc(trip.embarkation)}</dd></div>
           <div><dt>Ship</dt><dd>${trip.capacity} guests <span class="dot" aria-hidden="true">·</span> ${esc(trip.shipType.toLowerCase())}</dd></div>
           <div><dt>Guiding</dt><dd>${esc(trip.guideRatio)}</dd></div>
@@ -281,42 +295,64 @@ ${jsonLdText}
       </div>
     </section>
 
-    <section class="section route" aria-labelledby="route-title">
-      <div class="wrap route__grid">
-        <div class="route__map reveal">${mapSvg}
-          <p class="map__note">Illustrative map. Landing sites are subject to the Galapagos National Park.</p>
+    <section class="section highlights" aria-labelledby="highlights-title">
+      <div class="wrap highlights__grid">
+        <div>
+          <p class="eyebrow">Why the western islands</p>
+          <h2 id="highlights-title">The youngest islands, the <em>wildest</em> encounters</h2>
         </div>
-        <div class="route__text">
-          <p class="eyebrow">The route</p>
-          <h2 id="route-title">Why the <em>western</em> islands</h2>
-          <ol class="highlights">${trip.highlights.map((h, i) => `<li class="reveal"><span class="highlights__num" aria-hidden="true">${pad(i + 1)}</span><p>${esc(h)}</p></li>`).join('')}</ol>
+        <ol class="highlights__list">${trip.highlights.map((h, i) => `<li><span class="highlights__num" aria-hidden="true">${pad(i + 1)}</span><p>${esc(h)}</p></li>`).join('')}</ol>
+      </div>
+      <div class="strip" aria-label="Wildlife you may encounter">
+        <ul class="strip__track">${wildlife.map((w) => `<li class="strip__item"><figure>${img(w, { sizes: '(min-width: 48rem) 22rem, 70vw' })}<figcaption>${esc(w.caption)}</figcaption></figure></li>`).join('')}</ul>
+      </div>
+    </section>
+
+    <section class="section journey" id="itinerary" aria-labelledby="itinerary-title">
+      <div class="wrap journey__head">
+        <p class="eyebrow">The journey</p>
+        <h2 id="itinerary-title">Eight days. <em>One extraordinary</em> archipelago.</h2>
+        <p class="section__meta">Embark and disembark at ${esc(trip.embarkation)}. Two guided excursions a day; landing sites follow the Galapagos National Park's itinerary and may change at its discretion. Select a marker or a day to jump to it.</p>
+      </div>
+      <div class="wrap journey__grid">
+        <aside class="journey__aside" aria-label="Route map and day navigation">
+          <div class="journey__sticky">
+            <div class="map-card">${mapSvg}
+              <p class="map__legend"><span class="map__legend-dot" aria-hidden="true"></span> Day start <span class="map__legend-line" aria-hidden="true"></span> Route <span class="map__note">Illustrative map, not to scale.</span></p>
+            </div>
+            <nav class="daynav" aria-label="Days">
+              <ol>${days.map(dayNavHtml).join('')}
+              </ol>
+            </nav>
+            <a class="btn btn--copper btn--block" href="#request-quote">Check availability</a>
+          </div>
+        </aside>
+        <div class="days" id="days">${days.map(dayHtml).join('')}
         </div>
       </div>
     </section>
 
-    <section class="section itinerary" id="itinerary" aria-labelledby="itinerary-title">
-      <div class="wrap">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow">Day by day</p>
-            <h2 id="itinerary-title">Eight days, <em>one</em> voyage</h2>
-          </div>
-          <p class="section__meta">Embark and disembark at ${esc(trip.embarkation)}. Two guided excursions a day; sites may change at the discretion of the Galapagos National Park.</p>
-          <button class="btn btn--line btn--small" type="button" data-toggle-all aria-expanded="true" aria-controls="days"><span class="expand">Expand all days</span><span class="collapse">Collapse all days</span></button>
-        </div>
-        <div class="days" id="days">${days.map(dayHtml).join('')}
+    <section class="section ship" aria-labelledby="ship-title">
+      <div class="ship__media">${img(ship.image, { sizes: '(min-width: 64rem) 50vw, 100vw' })}</div>
+      <div class="wrap ship__grid">
+        <div class="ship__text">
+          <p class="eyebrow">The ship</p>
+          <h2 id="ship-title">Small enough for the west, <em>comfortable</em> enough for eight days</h2>
+          <p>${esc(ship.intro)}</p>
+          <dl class="ship__facts">${ship.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd><strong>${esc(f.value)}</strong><span>${esc(f.note)}</span></dd></div>`).join('')}</dl>
+          <ul class="checks">${ship.amenities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
         </div>
       </div>
     </section>
 
     <section class="section inclusions" aria-labelledby="inclusions-title">
       <div class="wrap inclusions__grid">
-        <div class="reveal">
+        <div>
           <p class="eyebrow">Included</p>
           <h2 id="inclusions-title">What your fare covers</h2>
           <ul class="checks">${trip.inclusions.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         </div>
-        <div class="reveal">
+        <div>
           <p class="eyebrow">Not included</p>
           <h2>Plan for these separately</h2>
           <ul class="checks checks--no">${trip.exclusions.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -339,15 +375,17 @@ ${jsonLdText}
     <section class="cta" id="request-quote" aria-labelledby="cta-title">
       <div class="wrap cta__grid">
         <div>
-          <p class="eyebrow">Request a quote</p>
-          <h2 id="cta-title">Plan your <em>8-day</em> Galapagos cruise</h2>
+          <p class="eyebrow">Check availability</p>
+          <h2 id="cta-title">Plan your <em>8-day</em> Galapagos expedition</h2>
           <p>Tell us your travel dates and cabin preference. A Galapagos specialist will reply within one business day with availability, pricing and flight options.</p>
+          <p class="cta__price">From <strong>${money(trip.priceFrom, trip.priceCurrency)}</strong> per person, double occupancy</p>
         </div>
         <form class="quote" action="#request-quote" method="get" onsubmit="return false">
           <label>Name <input type="text" name="name" autocomplete="name" required></label>
           <label>Email <input type="email" name="email" autocomplete="email" required></label>
           <label>Preferred month <input type="month" name="month"></label>
-          <button class="btn btn--lava" type="submit">Send request</button>
+          <label>Guests <input type="number" name="guests" min="1" max="12" value="2"></label>
+          <button class="btn btn--copper" type="submit">Send request</button>
           <p class="quote__note">Prototype form: it does not send data. In production this is a HubSpot form connected to the CRM.</p>
         </form>
       </div>
@@ -366,6 +404,7 @@ ${jsonLdText}
         </ul>
       </nav>
       <p class="disclaimer">${esc(site.disclaimer)}</p>
+      <details class="credits"><summary>Photo credits</summary><ul>${credits}</ul></details>
     </div>
   </footer>
   <script src="/app.js?v=${ver}" defer></script>
@@ -379,7 +418,7 @@ const placeholder = (title, body, path) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | ${esc(site.name)}</title><meta name="robots" content="noindex, follow">
 <link rel="canonical" href="${abs(path)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css?v=${ver}"></head>
-<body><header class="site-header"><div class="wrap site-header__inner"><a class="logo" href="/"><span class="logo__mv">M/V</span> Galapagos George</a></div></header>
+<body class="placeholder"><header class="site-header"><div class="wrap site-header__inner"><a class="logo" href="/"><span class="logo__mv">M/V</span> Galapagos George</a></div></header>
 <main class="wrap section"><p class="eyebrow">Prototype</p><h1>${esc(title)}</h1>${body}
 <p class="disclaimer">${esc(site.disclaimer)}</p></main></body></html>`;
 
