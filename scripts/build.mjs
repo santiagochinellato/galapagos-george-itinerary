@@ -9,6 +9,10 @@ import { fileURLToPath } from 'node:url';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const data = JSON.parse(readFileSync(join(root, 'data', 'itinerary.json'), 'utf8'));
 const { site, page, trip, days, faqs } = data;
+// Production URL: explicit SITE_URL wins, then Vercel's own production URL, then the JSON default.
+site.baseUrl = (process.env.SITE_URL
+  || (process.env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL)
+  || site.baseUrl).replace(/\/$/, '');
 const dist = join(root, 'dist');
 
 const esc = (s) => String(s)
