@@ -1,0 +1,85 @@
+/* Prototype styles. Design is not evaluated; the goal is readable, accessible, fast. */
+:root{--ink:#14232b;--muted:#4d6069;--sea:#0b3b4a;--sea-2:#135e74;--sand:#f6f1e8;--line:#dbe3e6;--ok:#2d7d46;--max:72rem}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--sea-2)}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5rem}
+h1{font-size:clamp(1.75rem,4vw,2.75rem)}
+h2{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:1rem}
+h3{font-size:1.15rem}
+h4{font-size:1rem}
+p{margin:0 0 1rem}
+ul{margin:0 0 1rem;padding-left:1.25rem}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--sea);color:#fff;padding:.5rem 1rem}
+.skip:focus{left:0;z-index:10}
+.btn{display:inline-block;background:var(--sea);color:#fff;text-decoration:none;padding:.75rem 1.25rem;border-radius:.375rem;border:2px solid var(--sea);font-weight:600;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--sea-2);border-color:var(--sea-2)}
+.btn--ghost{background:transparent;color:var(--sea)}
+.btn--ghost:hover{background:var(--sand)}
+.btn--small{padding:.45rem .9rem;font-size:.9rem}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header__inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem;flex-wrap:wrap}
+.logo{font-weight:700;color:var(--sea);text-decoration:none;font-size:1.1rem}
+.site-nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;align-items:center;flex-wrap:wrap}
+.site-nav a:not(.btn){text-decoration:none;color:var(--ink)}
+.site-nav a[aria-current]{font-weight:700;color:var(--sea)}
+.hero{position:relative;background:var(--sea);color:#fff}
+.hero__media{aspect-ratio:16/9;max-height:28rem;overflow:hidden}
+.hero__media img{width:100%;height:100%;object-fit:cover}
+.hero__content{padding:2rem 1.25rem 2.5rem}
+.hero__intro{font-size:1.1rem;max-width:52rem;color:#e6eef1}
+.hero a{color:#fff}
+.hero .btn--ghost{color:#fff;border-color:#fff}
+.hero .btn--ghost:hover{background:rgba(255,255,255,.12)}
+.hero .btn:not(.btn--ghost){background:#fff;color:var(--sea);border-color:#fff}
+.hero__cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:.25rem .5rem;list-style:none;padding:0;margin:0 0 1rem;font-size:.9rem;color:#cfe0e6}
+.crumbs li+li::before{content:"/";margin-right:.5rem;opacity:.6}
+.crumbs a{color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;margin:1.5rem 0 0;padding:1rem 0;border-top:1px solid rgba(255,255,255,.25)}
+.facts div{margin:0}.facts dt{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:#bcd3db}.facts dd{margin:0;font-weight:600}
+.section{padding:3rem 1.25rem}
+.section--split{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.section__head{display:grid;gap:.5rem;margin-bottom:1.5rem}
+.section__meta{color:var(--muted);margin:0}
+.section__head .btn{justify-self:start}
+.highlights{list-style:none;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.highlights li{background:var(--sand);padding:1rem 1.25rem;border-radius:.5rem;border-left:4px solid var(--sea-2)}
+.days,.faqs{display:grid;gap:.75rem}
+details{border:1px solid var(--line);border-radius:.5rem;background:#fff}
+summary{list-style:none;cursor:pointer;display:grid;align-items:center;gap:.25rem 1rem;padding:1rem 1.25rem}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:3px solid var(--sea-2);outline-offset:2px;border-radius:.5rem}
+.day__summary{grid-template-columns:auto 1fr auto;grid-template-areas:"num title chev" "num island chev"}
+.day__number{grid-area:num;background:var(--sea);color:#fff;font-weight:700;border-radius:.375rem;padding:.35rem .6rem;font-size:.85rem;align-self:start}
+.day__title{grid-area:title;margin:0}
+.day__island{grid-area:island;color:var(--muted);font-size:.9rem}
+.day__chevron{grid-area:chev;width:.7rem;height:.7rem;border-right:2px solid var(--sea);border-bottom:2px solid var(--sea);transform:rotate(45deg);transition:transform .2s;justify-self:end}
+details[open] .day__chevron{transform:rotate(-135deg)}
+.day__body{display:grid;gap:1.25rem;padding:0 1.25rem 1.25rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.day__figure{margin:0}.day__figure img{border-radius:.5rem;width:100%}.day__figure figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+.day__lead{font-size:1.05rem}
+.day__h4{margin-top:.75rem;color:var(--sea)}
+.day__list{margin-bottom:.5rem}
+.day__tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;margin:0}
+.day__tags li{background:var(--sand);border-radius:999px;padding:.2rem .7rem;font-size:.85rem}
+.faq__summary{grid-template-columns:1fr auto}
+.faq__q{margin:0;font-size:1.05rem}
+.faq__a{padding:0 1.25rem 1rem;color:var(--ink)}
+.checks{list-style:none;padding:0}
+.checks li{padding-left:1.6rem;position:relative;margin-bottom:.5rem}
+.checks li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+.checks--no li::before{content:"–";color:var(--muted)}
+.cta{background:var(--sand);padding:3rem 0}
+.quote{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));align-items:end;max-width:60rem}
+.quote label{display:grid;gap:.3rem;font-weight:600;font-size:.9rem}
+.quote input{padding:.7rem .8rem;border:1px solid #b9c7cc;border-radius:.375rem;font:inherit}
+.quote__note{grid-column:1/-1;font-size:.85rem;color:var(--muted);margin:0}
+.site-footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.9rem}
+.site-footer ul{list-style:none;padding:0;display:flex;gap:1.25rem;flex-wrap:wrap;margin-bottom:1rem}
+.disclaimer{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.day__chevron{transition:none}}

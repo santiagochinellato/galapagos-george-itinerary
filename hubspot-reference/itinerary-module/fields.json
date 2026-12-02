@@ -1,0 +1,57 @@
+[
+  {
+    "name": "trip_name",
+    "label": "Itinerary name",
+    "type": "text",
+    "required": true,
+    "default": "8-Day Galapagos Cruise: Western & Central Islands"
+  },
+  {
+    "name": "duration_days",
+    "label": "Duration (days)",
+    "type": "number",
+    "default": 8
+  },
+  {
+    "name": "price_from",
+    "label": "Price from (USD, per person)",
+    "type": "number",
+    "default": 5990
+  },
+  {
+    "name": "hero_image",
+    "label": "Hero image",
+    "type": "image",
+    "responsive": true,
+    "default": { "src": "", "alt": "", "loading": "eager" }
+  },
+  {
+    "name": "intro",
+    "label": "Intro paragraph",
+    "type": "richtext"
+  },
+  {
+    "name": "days",
+    "label": "Days",
+    "type": "group",
+    "occurrence": { "min": 1, "max": 15, "default": 8, "sorting_label_field": "days.title" },
+    "children": [
+      { "name": "title", "label": "Day title", "type": "text", "required": true },
+      { "name": "island", "label": "Island(s)", "type": "text" },
+      { "name": "summary", "label": "One-line summary", "type": "text" },
+      { "name": "activities", "label": "Activities", "type": "richtext" },
+      { "name": "wildlife", "label": "Wildlife (comma separated)", "type": "text" },
+      { "name": "image", "label": "Image", "type": "image", "responsive": true }
+    ]
+  },
+  {
+    "name": "faqs",
+    "label": "Frequently asked questions",
+    "type": "group",
+    "occurrence": { "min": 0, "max": 12, "default": 6, "sorting_label_field": "faqs.question" },
+    "children": [
+      { "name": "question", "label": "Question", "type": "text", "required": true },
+      { "name": "answer", "label": "Answer (plain text, mirrored into FAQPage schema)", "type": "textarea", "required": true }
+    ]
+  }
+]

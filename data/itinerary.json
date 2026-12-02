@@ -1,0 +1,291 @@
+{
+  "site": {
+    "name": "M/V Galapagos George",
+    "baseUrl": "https://galapagos-george.vercel.app",
+    "brand": "Galapagos George Cruises",
+    "disclaimer": "Prototype built for a technical case study. The M/V Galapagos George is a fictional vessel; prices, dates and ship data are illustrative."
+  },
+  "page": {
+    "slug": "itineraries/8-day-galapagos-cruise-western-islands",
+    "title": "8-Day Galapagos Cruise: Western Islands | Galapagos George",
+    "metaDescription": "Explore Isabela, Fernandina, Santiago and Bartolomé on an 8-day Galapagos cruise aboard the M/V Galapagos George. Day-by-day itinerary, inclusions and FAQs.",
+    "h1": "8-Day Galapagos Cruise: Western & Central Islands aboard the M/V Galapagos George",
+    "intro": "Eight days, more than a dozen visitor sites and the volcanic west of the archipelago, where Galapagos penguins, flightless cormorants and marine iguanas share the shore. A first-class expedition cruise for travelers who want expert guiding, small groups and a comfortable ship, without compromise.",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Itineraries",
+        "path": "/itineraries/"
+      },
+      {
+        "name": "8-Day Western & Central Islands",
+        "path": "/itineraries/8-day-galapagos-cruise-western-islands/"
+      }
+    ],
+    "heroImage": {
+      "src": "/images/hero-western-islands.webp",
+      "alt": "Marine iguanas resting on black lava rocks at Espinoza Point, Fernandina Island, with the volcanic coast of Isabela in the background",
+      "width": 1600,
+      "height": 900
+    }
+  },
+  "trip": {
+    "name": "8-Day Galapagos Cruise: Western & Central Islands",
+    "durationDays": 8,
+    "durationIso": "P8D",
+    "embarkation": "Baltra Island (GPS airport)",
+    "disembarkation": "Baltra Island (GPS airport)",
+    "shipName": "M/V Galapagos George",
+    "shipType": "First-class expedition cruise ship",
+    "capacity": 100,
+    "guideRatio": "1 naturalist guide per 16 guests",
+    "priceFrom": 5990,
+    "priceCurrency": "USD",
+    "priceValidUntil": "2027-12-31",
+    "touristType": [
+      "Wildlife and nature travelers",
+      "Couples",
+      "Multigenerational families",
+      "Photographers"
+    ],
+    "highlights": [
+      "Fernandina and Isabela, the youngest and most volcanically active islands, home to flightless cormorants and the largest marine iguanas",
+      "Snorkeling with Galapagos penguins and sea turtles at Tagus Cove and Vicente Roca Point",
+      "The lunar landscape of Bartolomé and Pinnacle Rock, the most photographed view in the islands",
+      "Giant tortoises in the Santa Cruz highlands and the breeding center at the Charles Darwin Research Station"
+    ],
+    "inclusions": [
+      "7 nights aboard in an outside cabin with private bathroom",
+      "All meals, snacks, water, coffee and tea on board",
+      "Two guided excursions per day with bilingual naturalist guides licensed by the Galapagos National Park",
+      "Snorkeling equipment, wetsuits and kayaks",
+      "Airport transfers in the Galapagos"
+    ],
+    "exclusions": [
+      "Round-trip flights from mainland Ecuador to Baltra",
+      "Galapagos National Park entrance fee and Transit Control Card",
+      "Alcoholic beverages, gratuities and travel insurance"
+    ]
+  },
+  "days": [
+    {
+      "day": 1,
+      "title": "Baltra and Santa Cruz: Highlands",
+      "island": "Santa Cruz Island",
+      "summary": "Arrive at Baltra, board the ship and head into the misty highlands of Santa Cruz to meet giant tortoises in the wild.",
+      "activities": [
+        "Morning flight from Quito or Guayaquil to Baltra; welcome and transfer to the M/V Galapagos George",
+        "Lunch on board and safety briefing",
+        "Afternoon visit to the Santa Cruz highlands: wild giant tortoises, lava tunnels and the twin pit craters of Los Gemelos",
+        "Evening briefing on the week ahead"
+      ],
+      "wildlife": [
+        "Giant tortoises",
+        "Vermilion flycatcher",
+        "Darwin's finches"
+      ],
+      "image": {
+        "src": "/images/day-1-santa-cruz-highlands.webp",
+        "alt": "Giant tortoise walking through green highland vegetation on Santa Cruz Island",
+        "width": 800,
+        "height": 500
+      }
+    },
+    {
+      "day": 2,
+      "title": "Isabela: Vicente Roca Point and Fernandina: Espinoza Point",
+      "island": "Isabela and Fernandina Islands",
+      "summary": "Cross the equator into the cold, nutrient-rich waters of the west, the best snorkeling of the voyage.",
+      "activities": [
+        "Panga ride along the cliffs of Vicente Roca Point, at the base of Ecuador Volcano",
+        "Snorkeling with sea turtles, Galapagos penguins and, with luck, mola mola",
+        "Afternoon landing at Espinoza Point on Fernandina, the most pristine island in the archipelago",
+        "Walk among the largest colony of marine iguanas and nesting flightless cormorants"
+      ],
+      "wildlife": [
+        "Flightless cormorant",
+        "Marine iguana",
+        "Galapagos penguin",
+        "Green sea turtle"
+      ],
+      "image": {
+        "src": "/images/day-2-fernandina-espinoza.webp",
+        "alt": "Flightless cormorant drying its stunted wings on the lava shore of Espinoza Point, Fernandina Island",
+        "width": 800,
+        "height": 500
+      }
+    },
+    {
+      "day": 3,
+      "title": "Isabela: Urbina Bay and Tagus Cove",
+      "island": "Isabela Island",
+      "summary": "Uplifted coral on the shore of Urbina Bay and a historic cove where whalers carved their ship names into the rock.",
+      "activities": [
+        "Wet landing at Urbina Bay; walk through land where the seabed rose up to four meters in 1954",
+        "Look for land iguanas and giant tortoises from Alcedo Volcano",
+        "Afternoon at Tagus Cove: hike to Darwin Lake and a viewpoint over Isabela's volcanoes",
+        "Kayaking or snorkeling along the cove walls"
+      ],
+      "wildlife": [
+        "Land iguana",
+        "Alcedo giant tortoise",
+        "Galapagos penguin",
+        "Blue-footed booby"
+      ],
+      "image": {
+        "src": "/images/day-3-tagus-cove.webp",
+        "alt": "Kayakers paddling below the steep tuff walls of Tagus Cove on Isabela Island",
+        "width": 800,
+        "height": 500
+      }
+    },
+    {
+      "day": 4,
+      "title": "Isabela: Elizabeth Bay and Moreno Point",
+      "island": "Isabela Island",
+      "summary": "Mangrove lagoons by panga and brackish pools set in a vast lava field at the foot of Sierra Negra.",
+      "activities": [
+        "Morning panga exploration of Elizabeth Bay's mangrove inlets: sea turtles, rays and penguins on the Mariela islets",
+        "Afternoon dry landing at Moreno Point",
+        "Walk across pahoehoe lava to lagoons with flamingos and white-cheeked pintails",
+        "Sunset from the sun deck as the ship rounds southern Isabela"
+      ],
+      "wildlife": [
+        "American flamingo",
+        "Golden ray",
+        "Galapagos penguin",
+        "Brown pelican"
+      ],
+      "image": {
+        "src": "/images/day-4-moreno-point.webp",
+        "alt": "Flamingos feeding in a lagoon surrounded by black lava at Moreno Point, Isabela Island",
+        "width": 800,
+        "height": 500
+      }
+    },
+    {
+      "day": 5,
+      "title": "Santiago: Egas Port and Rábida",
+      "island": "Santiago and Rábida Islands",
+      "summary": "Fur seals in the grottos of Santiago and the deep red beach of Rábida.",
+      "activities": [
+        "Morning walk at Egas Port along the coast to the fur seal grottos",
+        "Snorkeling from the beach with sea lions and reef fish",
+        "Afternoon landing on Rábida's red sand beach",
+        "Short hike to a saltwater lagoon and a viewpoint; optional snorkeling at the cliffs"
+      ],
+      "wildlife": [
+        "Galapagos fur seal",
+        "Galapagos hawk",
+        "Brown pelican",
+        "Sea lion"
+      ],
+      "image": {
+        "src": "/images/day-5-rabida-red-beach.webp",
+        "alt": "Sea lions resting on the red sand beach of Rábida Island with cactus-covered cliffs behind",
+        "width": 800,
+        "height": 500
+      }
+    },
+    {
+      "day": 6,
+      "title": "Bartolomé and Santiago: Sullivan Bay",
+      "island": "Bartolomé and Santiago Islands",
+      "summary": "Climb to the iconic view of Pinnacle Rock, then walk across a lava flow less than two centuries old.",
+      "activities": [
+        "Early morning climb of 372 wooden steps to the Bartolomé summit for the classic Pinnacle Rock panorama",
+        "Snorkeling with penguins and white-tipped reef sharks at the base of Pinnacle Rock",
+        "Afternoon landing at Sullivan Bay on Santiago",
+        "Walk across the 1897 pahoehoe lava flow with its ropy textures and pioneer plants"
+      ],
+      "wildlife": [
+        "Galapagos penguin",
+        "White-tipped reef shark",
+        "Lava lizard",
+        "Galapagos hawk"
+      ],
+      "image": {
+        "src": "/images/day-6-bartolome-pinnacle-rock.webp",
+        "alt": "View from the Bartolomé summit over Pinnacle Rock, the twin beaches and Santiago Island",
+        "width": 800,
+        "height": 500
+      }
+    },
+    {
+      "day": 7,
+      "title": "Santa Cruz: Charles Darwin Research Station and Puerto Ayora",
+      "island": "Santa Cruz Island",
+      "summary": "Conservation science up close, then free time in the archipelago's main town.",
+      "activities": [
+        "Morning visit to the Charles Darwin Research Station and the giant tortoise breeding center",
+        "Walk through Puerto Ayora with time for galleries, cafés and the fish market",
+        "Afternoon panga ride through Black Turtle Cove's mangroves: sea turtles, rays and baby sharks",
+        "Captain's farewell dinner on board"
+      ],
+      "wildlife": [
+        "Giant tortoise hatchlings",
+        "Golden ray",
+        "Black-tipped shark",
+        "Great blue heron"
+      ],
+      "image": {
+        "src": "/images/day-7-charles-darwin-station.webp",
+        "alt": "Young giant tortoises in a breeding corral at the Charles Darwin Research Station, Puerto Ayora",
+        "width": 800,
+        "height": 500
+      }
+    },
+    {
+      "day": 8,
+      "title": "North Seymour and Baltra: Disembarkation",
+      "island": "North Seymour Island",
+      "summary": "A final walk among frigatebirds and blue-footed boobies before your flight home.",
+      "activities": [
+        "Early morning landing on North Seymour: nesting frigatebirds, blue-footed boobies and land iguanas",
+        "Return to the ship for breakfast and disembarkation",
+        "Transfer to Baltra airport for the flight to Guayaquil or Quito"
+      ],
+      "wildlife": [
+        "Magnificent frigatebird",
+        "Blue-footed booby",
+        "Land iguana",
+        "Swallow-tailed gull"
+      ],
+      "image": {
+        "src": "/images/day-8-north-seymour-frigatebird.webp",
+        "alt": "Male magnificent frigatebird displaying its inflated red throat pouch on North Seymour Island",
+        "width": 800,
+        "height": 500
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the best time of year for an 8-day Galapagos cruise?",
+      "answer": "The Galapagos are a year-round destination. From December to May the sea is warmer and calmer, with better underwater visibility, and the islands turn green after brief showers. From June to November the Humboldt Current brings cooler water, richer marine life and more active seabirds. Wildlife can be seen in every month, so choose based on your tolerance for cooler water and your interest in specific species."
+    },
+    {
+      "question": "What is included in the cruise price?",
+      "answer": "The price covers 7 nights in an outside cabin, all meals and non-alcoholic beverages on board, two guided excursions per day led by naturalist guides licensed by the Galapagos National Park, snorkeling equipment, wetsuits, kayaks and airport transfers in the islands. Flights from mainland Ecuador, the national park entrance fee, the transit control card, alcoholic drinks, gratuities and travel insurance are not included."
+    },
+    {
+      "question": "How physically demanding is this itinerary?",
+      "answer": "Most walks are 1 to 3 kilometers on uneven lava or sandy trails at an easy pace, with frequent stops to observe wildlife. The longest climb is the 372 steps to the Bartolomé summit, which has handrails and resting platforms. Snorkeling is optional every day. Guests in reasonable health who can walk for an hour and get in and out of a small boat will enjoy the full program."
+    },
+    {
+      "question": "How do I get to the ship?",
+      "answer": "Fly from Quito or Guayaquil to Baltra (airport code GPS). Flights take about two hours and are usually booked for the morning of day 1. Our team meets you at the airport, handles your luggage and transfers you to the ship. On day 8 we return you to Baltra for a midday flight back to the mainland. We can arrange the domestic flights for you on request."
+    },
+    {
+      "question": "Is the Galapagos George suitable for travelers over 60 or for families?",
+      "answer": "Yes. The ship has an elevator between decks, a doctor on board, stabilizers for a smoother ride and single cabins without supplement on selected departures. Families with children aged 7 and up are welcome; the two-excursions-a-day rhythm and the snorkeling program keep younger travelers engaged while the sun deck, library and lounge offer quiet space for adults."
+    },
+    {
+      "question": "Can I combine this itinerary with a visit to Quito or the Amazon?",
+      "answer": "Most of our guests do. A two-night stay in Quito's historic center before the cruise helps with acclimatization and the early flight. After the cruise, popular extensions include three or four nights in an Amazon lodge or a stay in the Andean cloud forest. Ask our travel specialists for a combined quote."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "galapagos-george-itinerary",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SEO prototype: 8-day Galapagos cruise itinerary page for the fictional M/V Galapagos George (GOGPS technical case).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "npm run build && npx -y serve dist -l 4173",
+    "check": "node scripts/check.mjs"
+  },
+  "license": "MIT"
+}

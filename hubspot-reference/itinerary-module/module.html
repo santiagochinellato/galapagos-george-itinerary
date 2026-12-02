@@ -1,0 +1,100 @@
+{# ------------------------------------------------------------------------------
+   REFERENCE ONLY. This is how the prototype's build script maps to a HubSpot CMS
+   custom module. Same idea: the repeatable "days" and "faqs" fields render the
+   visible HTML AND generate the JSON-LD, so content and schema never diverge.
+   Not deployed to a HubSpot account for this case; HubL syntax follows the
+   HubSpot CMS developer docs and should be validated in a Developer Sandbox.
+   ------------------------------------------------------------------------------ #}
+
+{% set page_url = request.scheme ~ "://" ~ request.domain ~ request.path %}
+
+<section class="hero">
+  {{ module.hero_image.src|resize_image_url(1600) }}
+  <img src="{{ module.hero_image.src }}" alt="{{ module.hero_image.alt }}"
+       width="{{ module.hero_image.width }}" height="{{ module.hero_image.height }}" fetchpriority="high">
+  <h1>{{ module.trip_name }} aboard the {{ content.widgets.ship_name.body.value|default("M/V Galapagos George") }}</h1>
+  {{ module.intro }}
+</section>
+
+<section id="itinerary">
+  <h2>Day-by-day itinerary</h2>
+  {% for day in module.days %}
+    <details class="day" {% if loop.first %}open{% endif %}>
+      <summary><h3>Day {{ loop.index }}: {{ day.title }}</h3> <span>{{ day.island }}</span></summary>
+      <figure><img src="{{ day.image.src }}" alt="{{ day.image.alt }}" loading="lazy"
+                   width="{{ day.image.width }}" height="{{ day.image.height }}"></figure>
+      <p>{{ day.summary }}</p>
+      {{ day.activities }}
+    </details>
+  {% endfor %}
+</section>
+
+<section id="faqs">
+  <h2>Frequently asked questions</h2>
+  {% for faq in module.faqs %}
+    <details class="faq">
+      <summary><h3>{{ faq.question }}</h3></summary>
+      <p>{{ faq.answer }}</p>
+    </details>
+  {% endfor %}
+</section>
+
+{# JSON-LD generated from the same fields. HubSpot renders this server-side, so
+   Googlebot gets the structured data in the initial HTML, like the static build. #}
+{% require_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristTrip",
+      "name": {{ module.trip_name|tojson }},
+      "url": {{ page_url|tojson }},
+      "description": {{ content.meta_description|tojson }},
+      "itinerary": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {% for day in module.days %}
+          {
+            "@type": "ListItem",
+            "position": {{ loop.index }},
+            "item": {
+              "@type": "TouristAttraction",
+              "name": {{ ("Day " ~ loop.index ~ ": " ~ day.title)|tojson }},
+              "description": {{ day.summary|tojson }},
+              "containedInPlace": { "@type": "Place", "name": {{ day.island|tojson }} }
+            }
+          }{% if not loop.last %},{% endif %}
+          {% endfor %}
+        ]
+      }
+    },
+    {
+      "@type": "Product",
+      "name": {{ module.trip_name|tojson }},
+      "url": {{ page_url|tojson }},
+      "image": {{ module.hero_image.src|tojson }},
+      "offers": {
+        "@type": "Offer",
+        "price": "{{ module.price_from }}",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": {{ page_url|tojson }}
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {% for faq in module.faqs %}
+        {
+          "@type": "Question",
+          "name": {{ faq.question|tojson }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ faq.answer|tojson }} }
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+  ]
+}
+</script>
+{% end_require_head %}
