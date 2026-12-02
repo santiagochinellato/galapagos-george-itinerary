@@ -2,7 +2,8 @@
 
 Prototipo construido para el caso práctico de **Desarrollador Web y SEO de GO Galápagos**. Página de un itinerario de 8 días para el barco ficticio M/V Galapagos George, con SEO on-page y datos estructurados generados desde una única fuente de datos.
 
-- **URL publicada:** _(se completa al desplegar)_ `/itineraries/8-day-galapagos-cruise-western-islands/`
+- **Repositorio:** https://github.com/santiagochinellato/galapagos-george-itinerary
+- **URL publicada:** _(se completa al desplegar en Vercel)_ `/itineraries/8-day-galapagos-cruise-western-islands/`
 - **Alcance:** hero, itinerario dinámico de 8 días, preguntas frecuentes. El diseño no se evalúa.
 - **Aviso:** barco, precios y fechas son ficticios. La geografía (islas y sitios de visita) es real.
 
