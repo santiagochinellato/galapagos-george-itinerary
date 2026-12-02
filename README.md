@@ -42,10 +42,23 @@ Sin dependencias: Node 18+ alcanza. Vercel ejecuta `node scripts/build.mjs` y si
 | **Rendimiento** | Sin frameworks ni fuentes externas; CSS de 6 kB, JS de 1 kB diferido, imágenes WebP con cache inmutable. | Minificación y CDN de HubSpot; evitar módulos de marketplace pesados. |
 | **Conversión** | CTA "Request a quote" en hero y al pie, formulario de cotización. | Formulario de HubSpot conectado al CRM; el envío dispara workflow y se mide como conversión en GA4. |
 
+## Diseño: "atlas de expedición"
+
+Aunque el diseño no se evalúa, la página se trató como un producto real para el público objetivo (35+, alto poder adquisitivo): papel cálido, tinta volcánica y un solo acento lava; **Fraunces** para titulares y numerales e **Instrument Sans** para lectura, ambas autoalojadas en WOFF2 (≈180 kB en total, `font-display: swap`, precargadas). El itinerario es una línea de tiempo con numerales grandes y un **mapa SVG de la ruta generado en build desde las coordenadas de cada día** (`data/itinerary.json` → `scripts/build.mjs`), así el mapa, el texto y el `TouristTrip` salen de la misma fuente.
+
+El CSS sigue la [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) de Chrome, Edge, Firefox y MDN (`npx modern-web-guidance legacy-scan src`: 0 hallazgos):
+
+- **Acordeones accesibles**: el botón vive dentro del `h3` (los lectores de pantalla conservan la navegación por encabezados) y el panel se oculta con `hidden="until-found"`, visible para buscadores y para "buscar en la página". Los días se renderizan abiertos; las FAQ cerradas.
+- **Tokens en `oklch`**, `color-mix`/colores relativos para las líneas sobre tinta, `forced-colors` y modo impresión.
+- **`text-wrap: balance`** en titulares y **`pretty`** en párrafos; tipografía fluida con `clamp()` (máximo ≤ 2,5× el mínimo).
+- **Revelado por scroll con `animation-timeline: view()`** dentro de `@supports` y `prefers-reduced-motion: no-preference`, sin JavaScript ni fallback (es decorativo). La ruta del mapa se "dibuja" al entrar en pantalla con `stroke-dashoffset`.
+- **Transiciones discretas** (`transition-behavior: allow-discrete`, `@starting-style`, `interpolate-size`) para abrir y cerrar paneles.
+- JavaScript total: 1,5 kB, solo para el estado `aria-expanded`, el botón "Expand all" y los deep links.
+
 ## Validación
 
 - `npm run check`: 17 comprobaciones en verde (title, meta, H1 único, jerarquía sin saltos, alt y dimensiones en las 9 imágenes, JSON-LD con los 5 tipos, cada pregunta del FAQPage visible en el HTML, 8 días en el `ItemList`).
-- Lighthouse móvil local: ver `docs/lighthouse-mobile.report.html`.
+- Lighthouse móvil local (`docs/lighthouse-mobile.report.html`): Performance 99, Accesibilidad 100, Best Practices 100, SEO 100; CLS 0.
 - Rich Results Test y Schema Markup Validator: capturas sobre la URL publicada en `docs/` (se agregan tras el despliegue).
 
 ## Licencia
