@@ -3,6 +3,7 @@
 // structured data, so content and schema can never diverge. In HubSpot the same
 // role is played by the module template (HubL) reading repeatable fields.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,6 +15,8 @@ site.baseUrl = (process.env.SITE_URL
   || (process.env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL)
   || site.baseUrl).replace(/\/$/, '');
 const dist = join(root, 'dist');
+// Cache-busting: short content hash of the static assets, appended as ?v= so browsers never keep a stale stylesheet.
+const ver = createHash('sha256').update(readFileSync(join(root, 'src', 'styles.css'))).update(readFileSync(join(root, 'src', 'app.js'))).digest('hex').slice(0, 8);
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -229,7 +232,7 @@ const html = `<!DOCTYPE html>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-sans-latin.woff2" crossorigin>
   <link rel="preload" as="image" href="${esc(page.heroImage.src)}" fetchpriority="high">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=${ver}">
   <noscript><style>.acc-panel[hidden]{display:block}.acc-icon{display:none}</style></noscript>
   <script type="application/ld+json">
 ${jsonLdText}
@@ -365,7 +368,7 @@ ${jsonLdText}
       <p class="disclaimer">${esc(site.disclaimer)}</p>
     </div>
   </footer>
-  <script src="/app.js" defer></script>
+  <script src="/app.js?v=${ver}" defer></script>
 </body>
 </html>
 `;
@@ -375,7 +378,7 @@ ${jsonLdText}
 const placeholder = (title, body, path) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | ${esc(site.name)}</title><meta name="robots" content="noindex, follow">
-<link rel="canonical" href="${abs(path)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head>
+<link rel="canonical" href="${abs(path)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css?v=${ver}"></head>
 <body><header class="site-header"><div class="wrap site-header__inner"><a class="logo" href="/"><span class="logo__mv">M/V</span> Galapagos George</a></div></header>
 <main class="wrap section"><p class="eyebrow">Prototype</p><h1>${esc(title)}</h1>${body}
 <p class="disclaimer">${esc(site.disclaimer)}</p></main></body></html>`;
