@@ -179,13 +179,13 @@ h1 em, h2 em { font-style: italic; font-weight: 300; color: var(--copper-mid); }
 .map__seg.is-active, .map__seg.is-hover { stroke: var(--copper-light); stroke-width: 3; }
 .map__marker { cursor: pointer; outline: none; }
 .map__marker circle:not(.map__halo) { fill: var(--sand); stroke: var(--ocean-deep); stroke-width: 2; transition: fill .25s, r .25s; }
-.map__halo { fill: var(--copper); opacity: 0; transition: opacity .3s, r .3s; }
+.map__halo { fill: var(--copper); opacity: 0; transition: opacity .3s; transform-box: fill-box; transform-origin: center; }
 .map__marker text { font-family: var(--sans); font-size: 11.5px; font-weight: 800; fill: var(--ocean-deep); text-anchor: middle; pointer-events: none; }
 .map__marker.is-active circle:not(.map__halo), .map__marker:hover circle:not(.map__halo), .map__marker.is-hover circle:not(.map__halo), .map__marker:focus-visible circle:not(.map__halo) { fill: var(--copper); }
 .map__marker.is-active .map__halo { opacity: .35; }
 .map__marker:hover .map__halo, .map__marker.is-hover .map__halo, .map__marker:focus-visible .map__halo { opacity: .55; }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes pulse { 0%, 100% { r: 16; } 50% { r: 21; } }
+  @keyframes pulse { 0%, 100% { scale: .85; } 50% { scale: 1.15; } }
   .map__marker.is-active .map__halo { animation: pulse 2.4s ease-in-out infinite; }
 }
 .map__legend { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--muted-on-deep); margin: 1rem 0 0; max-width: none; }
