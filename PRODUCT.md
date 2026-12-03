@@ -34,7 +34,7 @@ Especialista en la ruta oeste del archipiélago (Isabela y Fernandina, las islas
 - Build estático: `scripts/build.mjs` genera `dist/` desde `data/itinerary.json`. El HTML, el mapa SVG de la ruta y el JSON-LD salen de la misma fuente de datos; cambiar contenido es editar el JSON.
 - Sin frameworks ni dependencias de npm. Un CSS (`src/styles.css`) y un JS de mejora progresiva (`src/app.js`, ~3 kB): acordeón accesible de FAQ, sincronización mapa–itinerario, deep links.
 - SEO fijado y verificado por `scripts/check.mjs` (17 comprobaciones): title de 30–60 caracteres, meta description de 120–160, un solo H1, jerarquía sin saltos, alt y dimensiones en todas las imágenes, JSON-LD con WebPage, BreadcrumbList, TouristTrip, Product+Offer y FAQPage, preguntas del FAQPage visibles en la página.
-- Rendimiento a preservar: Lighthouse móvil 100/100/100/100 en local, PageSpeed Insights 98/100/100/100 sobre la URL publicada, CLS 0, peso total ≈ 840 kB. Fuentes autoalojadas en WOFF2 con subconjunto latino.
+- Rendimiento a preservar: Lighthouse móvil 100/100/100/100 en local, PageSpeed Insights 100/100/100/100 sobre la URL publicada, CLS 0, peso total ≈ 840 kB. Fuentes autoalojadas en WOFF2 con subconjunto latino.
 - Páginas de relleno (`/`, `/itineraries/`, `/the-ship/`, `/blog/`) existen solo para que los enlaces no den 404; llevan `noindex, follow`.
 - Deploy: Vercel, proyecto `galapagos-george`, conectado al repo de GitHub; cada push a `main` redespliega. La URL de producción se inyecta en el build.
 - Terminología en inglés de la página: "expedition cruise", "landing sites", "naturalist guides", "panga ride", "wet/dry landing".

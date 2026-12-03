@@ -51,9 +51,9 @@ Registro de travesía: cada día es una entrada con posición, hora de desembarc
 ## Validación
 
 - `npm run check`: 17 comprobaciones en verde (title, meta, H1 único, jerarquía sin saltos, alt y dimensiones en las 17 imágenes (14 fotos distintas y el logo), JSON-LD con los 5 tipos, cada pregunta del FAQPage visible en el HTML, 8 días en el `ItemList`).
-- **PageSpeed Insights** sobre la URL publicada (3 dic 2026, móvil, 4G lenta emulada, diseño Voyage Log): Performance 100, Accesibilidad 100, Best Practices 100, SEO 100; FCP 0,9 s, LCP 1,7 s, TBT 0 ms, CLS 0. Sin datos de campo todavía (sitio nuevo).
-- **Rich Results Test** sobre la URL publicada (2 dic 2026): 3 elementos válidos, _Product snippets_, _Merchant listings_ y _Breadcrumbs_. Los únicos avisos son opcionales (`aggregateRating` y `review`, que no se inventan). `FAQPage` no aparece porque Google reserva ese resultado enriquecido a sitios gubernamentales y de salud. Captura: `docs/rich-results-test.png`.
-- **Schema Markup Validator**: 0 errores, 0 advertencias; `WebPage`, `Product` y `FAQPage` como entidades raíz, con `BreadcrumbList` y `TouristTrip` enlazados por `@id`. Captura: `docs/schema-validator.png`.
+- **PageSpeed Insights** sobre la URL publicada (3 dic 2026, Lighthouse 13.6, móvil, 4G lenta emulada): Performance 100, Accesibilidad 100, Best Practices 100, SEO 100; FCP 0,9 s, LCP 1,7 s, TBT 0 ms, CLS 0. Sin datos de campo todavía (sitio nuevo). Captura: `docs/pagespeed-mobile-2026-12-03.jpg`.
+- **Rich Results Test** sobre la URL publicada (3 dic 2026, tras el último deploy): 3 elementos válidos, _Product snippets_, _Merchant listings_ y _Breadcrumbs_. Los avisos son todos opcionales: `review` y `aggregateRating` (no se inventan) y `shippingDetails`, `hasMerchantReturnPolicy` y `validFrom` (no aplican a un servicio). `FAQPage` no aparece porque Google reserva ese resultado enriquecido a sitios gubernamentales y de salud. Captura: `docs/rich-results-test-2026-12-03.jpg`.
+- **Schema Markup Validator** (3 dic 2026): 0 errores, 0 advertencias; `WebPage`, `Product` y `FAQPage` como entidades raíz, con `BreadcrumbList` y `TouristTrip` enlazados por `@id`. Captura: `docs/schema-validator-2026-12-03.jpg`.
 
 ## Licencia
 
