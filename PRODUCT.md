@@ -42,7 +42,7 @@ Especialista en la ruta oeste del archipiélago (Isabela y Fernandina, las islas
 
 ## Brand Commitments
 
-- Nombre del barco: M/V Galapagos George (ficticio, declarado en la página). Marca operadora en el schema: "Galapagos George Cruises". El usuario pidió el 3 de diciembre de 2026 usar el logo real de GO Galápagos Ecuador en el header y el pie (`public/images/logo-go-galapagos.png`); el aviso de prototipo del pie sigue vigente.
+- Nombre del barco: M/V Galapagos George (ficticio, declarado en la página). Marca operadora en el schema (provider, brand, seller): "GO Galápagos", en coherencia con el logo. El usuario pidió el 3 de diciembre de 2026 usar el logo real de GO Galápagos Ecuador en el header y el pie (`public/images/logo-go-galapagos.png`); el aviso de prototipo del pie sigue vigente.
 - La dirección visual actual ("Galápagos Natural Luxury": océano profundo, verde océano, blanco cálido, cobre; Cormorant Garamond + Manrope; fotografía real) **no está fijada**: el usuario la dejó abierta a reemplazo por un mundo visual completo si convence más. Cualquier reemplazo mantiene el contenido, el SEO, la accesibilidad y el rendimiento descritos arriba.
 - Voz: inglés de EE. UU., concreto y sin superlativos vacíos; nombra especies, sitios y condiciones reales.
 
