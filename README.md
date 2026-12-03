@@ -64,7 +64,8 @@ El CSS sigue la [Modern Web Guidance](https://github.com/GoogleChrome/modern-web
 
 - `npm run check`: 17 comprobaciones en verde (title, meta, H1 único, jerarquía sin saltos, alt y dimensiones en las 15 imágenes, JSON-LD con los 5 tipos, cada pregunta del FAQPage visible en el HTML, 8 días en el `ItemList`).
 - Lighthouse móvil local (`docs/lighthouse-mobile.report.html`): Performance 100, Accesibilidad 100, Best Practices 100, SEO 100; CLS 0; peso total ≈ 840 kB con fotos reales.
-- Rich Results Test y Schema Markup Validator: capturas sobre la URL publicada en `docs/` (se agregan tras el despliegue).
+- **Rich Results Test** sobre la URL publicada (2 dic 2026): 3 elementos válidos, _Product snippets_, _Merchant listings_ y _Breadcrumbs_. Los únicos avisos son opcionales (`aggregateRating` y `review`, que no se inventan). `FAQPage` no aparece porque Google reserva ese resultado enriquecido a sitios gubernamentales y de salud. Captura: `docs/rich-results-test.png`.
+- **Schema Markup Validator**: 0 errores, 0 advertencias; `WebPage`, `Product` y `FAQPage` como entidades raíz, con `BreadcrumbList` y `TouristTrip` enlazados por `@id`. Captura: `docs/schema-validator.png`.
 
 ## Licencia
 
