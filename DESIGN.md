@@ -242,7 +242,7 @@ Paper and print geometry: rectangles with a barely-there corner. Plates (photogr
 ### Buttons
 Ledger controls: tracked caps in a 1.5px frame, square-cornered, no shadow.
 - **Shape:** near-square (2px radius), 1.5px solid `currentColor` border, padding 0.95em 1.5em, control type (13px / 700 / 0.12em / uppercase).
-- **Primary:** vermilion fill and border, white text; the opening CTA, the index's block button, the sticky plot's button and the form submit. Hover: vermilion-deep.
+- **Primary:** vermilion fill and border, white text; the index's block button, the sticky plot's button and the form submit, plus a title-block button on phones and tablets only (`.open__cta` is hidden from 64rem, where the index carries the action). Hover: vermilion-deep.
 - **Line (ghost):** transparent with an ink frame and ink text (the header's "Check availability"); hover inverts to ink fill, paper text. Transitions 0.2s on background, colour and border.
 - **Arrow link** (`.link-arrow`): control type, no underline, a "→" that travels 0.3em on hover.
 - **Focus:** 3px vermilion outline offset 3px, 2px radius, on every focusable element.
