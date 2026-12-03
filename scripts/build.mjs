@@ -13,6 +13,7 @@ const { site, page, trip, days, faqs, map, ship, wildlife } = data;
 page.heroImage = { ...days[1].image };
 // Coordinates as a log writes them: 0°16′S 91°26′W
 const dms = (lat, lon) => { const f = (v, pos, neg) => { const a = Math.abs(v); const d = Math.floor(a); const m = Math.round((a - d) * 60); return `${d}°${String(m).padStart(2, '0')}′${v >= 0 ? pos : neg}`; }; return `${f(lat, 'N', 'S')} ${f(lon, 'E', 'W')}`; };
+const plateline = (d) => { const s = d.sites[d.plateSite || 0]; return `Day ${pad(d.day)} <span class="sep" aria-hidden="true">·</span> ${esc(dms(s.lat, s.lon))} <span class="sep" aria-hidden="true">·</span> ${esc(d.plateTime)} <span class="sep" aria-hidden="true">·</span> ${esc(s.name)}`; };
 const dataline = (d) => { const s = d.sites[d.markerSite || 0]; return `Day ${pad(d.day)} <span class="sep" aria-hidden="true">·</span> ${esc(dms(s.lat, s.lon))} <span class="sep" aria-hidden="true">·</span> ${esc(d.landingTime)} <span class="sep" aria-hidden="true">·</span> ${esc(s.name)}`; };
 // Production URL: explicit SITE_URL wins, then Vercel's own production URL, then the JSON default.
 site.baseUrl = (process.env.SITE_URL
@@ -187,29 +188,33 @@ const img = (im, { eager = false, sizes = '100vw', cls = '' } = {}) => {
 };
 
 const dayHtml = (d) => `
-        <article class="entry${d.peak ? ' entry--peak' : d.compact ? ' entry--compact' : ''}" id="day-${d.day}" data-day="${d.day}">
+        <article class="entry" id="day-${d.day}" data-day="${d.day}">
           <header class="entry__head">
             <p class="dataline">${dataline(d)}</p>
             <h3 class="entry__title"><span class="visually-hidden">Day ${d.day}: </span>${esc(d.title)}</h3>
             <p class="entry__note">${esc(d.island)} <span class="sep" aria-hidden="true">·</span> ${esc(d.logNote)}</p>
           </header>
           <figure class="entry__plate">
-            ${img(d.image, { sizes: d.peak ? '(min-width: 64rem) 58vw, 100vw' : '(min-width: 64rem) 34vw, 100vw' })}
-            <figcaption class="dataline dataline--plate">${esc(d.sighting)} <span class="sep" aria-hidden="true">·</span> ${esc(d.sites[d.markerSite || 0].name)}</figcaption>
+            ${img(d.image, { sizes: '(min-width: 64rem) 58vw, 100vw' })}
+            <figcaption class="dataline dataline--plate">${esc(d.plateSubject)} <span class="sep" aria-hidden="true">·</span> ${esc(d.sites[d.plateSite || 0].name)}</figcaption>
           </figure>
           <div class="entry__body">
-            <p class="entry__lead">${esc(d.summary)}</p>
-            <h4 class="label">Programme</h4>
-            <ol class="entry__list">${d.activities.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>
-            <h4 class="label">Sightings to expect</h4>
-            <ul class="sightings" aria-label="Wildlife on day ${d.day}">${d.wildlife.map((w) => `<li><span class="dot-mark" aria-hidden="true"></span>${esc(w)}</li>`).join('')}</ul>
-            <p class="entry__sites">Landing sites: ${d.sites.map((s) => esc(s.name)).join(' · ')}</p>
+            <div class="entry__intro">
+              <p class="entry__lead">${esc(d.summary)}</p>
+              <p class="entry__sites">Landing sites: ${d.sites.map((s) => esc(s.name)).join(' · ')}</p>
+            </div>
+            <div class="entry__detail">
+              <h4 class="label">Programme</h4>
+              <ol class="entry__list">${d.activities.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>
+              <h4 class="label">Sightings to expect</h4>
+              <ul class="sightings" aria-label="Wildlife on day ${d.day}">${d.wildlife.map((w) => `<li><span class="dot-mark" aria-hidden="true"></span>${esc(w)}</li>`).join('')}</ul>
+            </div>
           </div>
         </article>`;
 
 const faqHtml = (f, i) => `
         <div class="faq" id="faq-${i + 1}">
-          <h3 class="faq__q"><button type="button" class="acc-trigger" aria-expanded="false" aria-controls="faq-${i + 1}-panel"><span class="faq__num" aria-hidden="true">${pad(i + 1)}</span><span class="faq__text">${esc(f.question)}</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
+          <h3 class="faq__q"><button type="button" class="acc-trigger" aria-expanded="false" aria-controls="faq-${i + 1}-panel"><span class="faq__text">${esc(f.question)}</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
           <div class="faq__a acc-panel" id="faq-${i + 1}-panel" hidden="until-found"><p>${esc(f.answer)}</p></div>
         </div>`;
 
@@ -226,16 +231,8 @@ const credits = [...new Map(allImages.map((im) => [im.name, im])).values()]
   .map((im) => `<li><a href="${esc(im.credit.source)}" rel="noopener">${esc(im.credit.title.replace(/\.(jpe?g|JPG)$/, ''))}</a> by ${esc(im.credit.artist || 'unknown')}, ${esc(im.credit.license)}</li>`).join('');
 
 
-// Logo: a porthole/compass ring framing Pinnacle Rock over a horizon line, with the wordmark.
-const logoSvg = `<svg class="logo__mark" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
-      <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.25" />
-      <circle cx="24" cy="24" r="17.5" fill="none" stroke="currentColor" stroke-width=".6" opacity=".55" />
-      <path d="M11 29.5h26" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
-      <path d="M14 29.5c2.5-1.6 4.2-1.6 6.5 0 2.3 1.6 4 1.6 6.5 0 2.3-1.6 4-1.6 6.5 0" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".8" />
-      <path d="M20.5 29.5l3.2-13.5 1.6 3.2 1.2-1.6 2.9 11.9z" fill="currentColor" />
-      <circle cx="31.5" cy="17" r="2" fill="var(--copper, #c18a59)" />
-    </svg>`;
-const logoHtml = (tag, attrs) => `<${tag} class="logo"${attrs}>${logoSvg}<span class="logo__text"><span class="logo__name">Galapagos George</span><span class="logo__sub">M/V <span aria-hidden="true">·</span> Expedition cruise ship</span></span></${tag}>`;
+// Logo: the operator's own mark, supplied by the user (served at half its pixel size for retina).
+const logoHtml = (tag, attrs) => `<${tag} class="logo"${attrs}><img src="/images/logo-go-galapagos.webp" alt="GO Galápagos Ecuador" width="516" height="96" decoding="async" fetchpriority="low"></${tag}>`;
 
 // H1 with the itinerary name in italic for rhythm; the text content is unchanged.
 const h1Html = esc(page.h1);
@@ -292,13 +289,15 @@ ${jsonLdText}
 
   <main id="main">
     <section class="open" aria-labelledby="page-title">
+      <div class="wrap open__crumbs">${breadcrumbHtml}</div>
       <div class="wrap open__grid">
         <figure class="open__plate">
           ${img(page.heroImage, { eager: true, sizes: '(min-width: 64rem) 70vw, 100vw' })}
-          <figcaption class="dataline dataline--plate">${dataline(days[1])}</figcaption>
-          <div class="open__title">${breadcrumbHtml}
+          <figcaption class="dataline dataline--plate">${plateline(days[1])}</figcaption>
+          <div class="open__title">
             <h1 id="page-title">${h1Html}</h1>
             <p class="open__sub">Voyage log of the ${esc(trip.shipName)} <span class="sep" aria-hidden="true">·</span> ${trip.durationDays} days / ${trip.durationDays - 1} nights <span class="sep" aria-hidden="true">·</span> Baltra to Baltra</p>
+            <a class="btn btn--primary open__cta" href="#request-quote">Check availability</a>
           </div>
         </figure>
         <nav class="index" aria-label="The eight days">
@@ -341,7 +340,8 @@ ${jsonLdText}
       <div class="wrap journey__grid">
         <aside class="journey__aside" aria-label="Position plot">
           <div class="journey__sticky">
-            <div class="map-card">${mapSvg}
+            <div class="map-card">
+              <p class="dataline plot__current" id="plot-current" aria-live="polite">${dataline(days[0])}</p>${mapSvg}
               <p class="map__legend"><span class="map__legend-dot" aria-hidden="true"></span> Morning position <span class="map__legend-line" aria-hidden="true"></span> Track <span class="map__note">Plot is illustrative, not to scale.</span></p>
             </div>
             <a class="btn btn--primary btn--block" href="#request-quote">Check availability</a>
@@ -401,7 +401,7 @@ ${jsonLdText}
         <form class="quote" action="#request-quote" method="get" onsubmit="return false">
           <label>Name <input type="text" name="name" autocomplete="name" required></label>
           <label>Email <input type="email" name="email" autocomplete="email" required></label>
-          <label>Preferred month <input type="month" name="month"></label>
+          <label>Preferred month <input type="text" name="month" placeholder="e.g. June 2027" autocomplete="off"></label>
           <label>Guests <input type="number" name="guests" min="1" max="12" value="2"></label>
           <button class="btn btn--copper" type="submit">Send request</button>
           <p class="quote__note">Prototype form: it does not send data. In production this is a HubSpot form connected to the CRM.</p>

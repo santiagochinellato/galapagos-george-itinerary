@@ -134,7 +134,10 @@
       "compact": true,
       "landingTime": "13:00",
       "logNote": "Embarkation and first landing",
-      "sighting": "Giant tortoises"
+      "sighting": "Giant tortoise",
+      "plateSubject": "Giant tortoise",
+      "plateSite": 1,
+      "plateTime": "15:30"
     },
     {
       "day": 2,
@@ -187,7 +190,10 @@
       "compact": false,
       "landingTime": "06:45",
       "logNote": "First western landing",
-      "sighting": "Flightless cormorant"
+      "sighting": "Marine iguana",
+      "plateSubject": "Marine iguana",
+      "plateSite": 1,
+      "plateTime": "15:30"
     },
     {
       "day": 3,
@@ -240,7 +246,10 @@
       "compact": false,
       "landingTime": "07:15",
       "logNote": "Isabela, west coast",
-      "sighting": "Land iguana"
+      "sighting": "Blue-footed booby",
+      "plateSubject": "Blue-footed booby",
+      "plateSite": 1,
+      "plateTime": "15:00"
     },
     {
       "day": 4,
@@ -293,7 +302,10 @@
       "compact": false,
       "landingTime": "07:00",
       "logNote": "Southern Isabela",
-      "sighting": "American flamingo"
+      "sighting": "American flamingo",
+      "plateSubject": "American flamingo",
+      "plateSite": 1,
+      "plateTime": "15:00"
     },
     {
       "day": 5,
@@ -346,7 +358,10 @@
       "compact": false,
       "landingTime": "07:00",
       "logNote": "Return east",
-      "sighting": "Galapagos fur seal"
+      "sighting": "Galapagos fur seal",
+      "plateSubject": "Red sand beach",
+      "plateSite": 1,
+      "plateTime": "15:00"
     },
     {
       "day": 6,
@@ -399,7 +414,10 @@
       "compact": false,
       "landingTime": "06:30",
       "logNote": "Summit climb at dawn",
-      "sighting": "Galapagos penguin"
+      "sighting": "Galapagos penguin",
+      "plateSubject": "Pinnacle Rock",
+      "plateSite": 0,
+      "plateTime": "06:30"
     },
     {
       "day": 7,
@@ -452,7 +470,10 @@
       "compact": false,
       "landingTime": "08:00",
       "logNote": "Conservation and town",
-      "sighting": "Giant tortoise hatchlings"
+      "sighting": "Giant tortoise",
+      "plateSubject": "Giant tortoise",
+      "plateSite": 0,
+      "plateTime": "08:00"
     },
     {
       "day": 8,
@@ -504,7 +525,10 @@
       "compact": true,
       "landingTime": "06:30",
       "logNote": "Last landing and disembarkation",
-      "sighting": "Magnificent frigatebird"
+      "sighting": "Magnificent frigatebird",
+      "plateSubject": "Magnificent frigatebird",
+      "plateSite": 0,
+      "plateTime": "06:30"
     }
   ],
   "faqs": [

@@ -25,9 +25,11 @@
   if (!days.length || !markers.length) return;
 
   var current = 0;
+  var plotLine = document.getElementById('plot-current');
   function setActive(n) {
     if (n === current) return;
     current = n;
+    days.forEach(function (d) { if (+d.dataset.day === n) { d.classList.add('is-in'); if (plotLine) { var dl = d.querySelector('.entry__head .dataline'); if (dl) plotLine.innerHTML = dl.innerHTML; } } });
     markers.forEach(function (m) { m.classList.toggle('is-active', +m.dataset.day === n); });
     segs.forEach(function (s) { s.classList.toggle('is-done', +s.dataset.day <= n); s.classList.toggle('is-active', +s.dataset.day === n); });
     navItems.forEach(function (a) {
