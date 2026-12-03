@@ -101,6 +101,7 @@ h1 em, h2 em { font-style: italic; font-weight: 300; color: var(--copper-mid); }
 /* ---------- Header (floats over the hero) ---------- */
 .site-header { position: absolute; inset: 0 0 auto 0; z-index: 10; color: var(--sand); }
 @media (max-width: 59.99rem) { .site-nav a:not(.btn) { display: none; } .site-header__inner { min-block-size: 4rem; padding-block: .5rem; flex-wrap: nowrap; } .site-nav .btn { padding: .7em 1.1em; font-size: .7rem; } }
+@media (max-width: 36rem) { .site-nav .btn { display: none; } .logo__mark { inline-size: 2.4rem; block-size: 2.4rem; } .logo__name { font-size: 1.3rem; } }
 .placeholder .site-header { position: static; color: var(--ocean-deep); border-bottom: 1px solid var(--line); }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-block-size: 5rem; flex-wrap: wrap; padding-block: 1rem; }
 .logo { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: inherit; margin: 0; max-width: none; }
@@ -126,7 +127,7 @@ h1 em, h2 em { font-style: italic; font-weight: 300; color: var(--copper-mid); }
     linear-gradient(to right, oklch(from var(--ocean-deep) l c h / .92) 0%, oklch(from var(--ocean-deep) l c h / .78) 38%, oklch(from var(--ocean-deep) l c h / .25) 68%, oklch(from var(--ocean-deep) l c h / .1) 100%),
     linear-gradient(to top, oklch(from var(--ocean-deep) l c h / .95) 0%, oklch(from var(--ocean-deep) l c h / .45) 40%, oklch(from var(--ocean-deep) l c h / .2) 70%, oklch(from var(--ocean-deep) l c h / .4) 100%); }
 @media (max-width: 59.99rem) { .hero__media::after { background: linear-gradient(to top, oklch(from var(--ocean-deep) l c h / .97) 0%, oklch(from var(--ocean-deep) l c h / .8) 45%, oklch(from var(--ocean-deep) l c h / .4) 80%, oklch(from var(--ocean-deep) l c h / .7) 100%); } }
-.hero__content { align-self: end; padding-block: 6.5rem var(--space-s); width: 100%; }
+.hero__content { align-self: end; padding-block: 5.5rem var(--space-s); width: 100%; }
 @media (min-width: 60rem) { .hero__content { padding-block-start: 9rem; } }
 .hero .crumbs ol { display: flex; flex-wrap: wrap; gap: .25rem .6rem; list-style: none; padding: 0; margin: 0 0 1.5rem; font-size: .8rem; color: oklch(from var(--sand) l c h / .85); }
 .crumbs li + li::before { content: "/"; margin-inline-end: .6rem; opacity: .5; }
