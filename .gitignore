@@ -7,3 +7,9 @@ node_modules/
 .impeccable/mocks/
 .impeccable/questions/
 .env.local
+
+# Tooling de diseño local (no forma parte del entregable)
+.impeccable/
+.claude/
+PRODUCT.md
+DESIGN.md

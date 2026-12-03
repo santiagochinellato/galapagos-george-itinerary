@@ -6,6 +6,7 @@ Prototipo construido para el caso práctico de **Desarrollador Web y SEO de GO G
 - **URL publicada:** https://galapagos-george.vercel.app/itineraries/8-day-galapagos-cruise-western-islands/
 - **Alcance:** hero, itinerario dinámico de 8 días, preguntas frecuentes. El diseño no se evalúa.
 - **Aviso:** barco, precios y fechas son ficticios. La geografía (islas y sitios de visita) es real.
+- **Herramientas:** desarrollado con asistencia de Claude Code (los commits llevan su trailer). La estrategia SEO, las decisiones de arquitectura y de schema, la selección de datos y la validación sobre la página publicada son mías.
 
 ## Cómo está hecho
 
