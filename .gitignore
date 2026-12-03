@@ -3,3 +3,7 @@ node_modules/
 .vercel/
 .vercel
 .env*
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.env.local

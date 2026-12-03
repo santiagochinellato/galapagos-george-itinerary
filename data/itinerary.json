@@ -129,7 +129,9 @@
         }
       ],
       "theme": "Highlands",
-      "markerSite": 1
+      "markerSite": 1,
+      "peak": false,
+      "compact": true
     },
     {
       "day": 2,
@@ -177,7 +179,9 @@
           "lat": -0.27
         }
       ],
-      "theme": "Volcanic west"
+      "theme": "Volcanic west",
+      "peak": true,
+      "compact": false
     },
     {
       "day": 3,
@@ -225,7 +229,9 @@
           "lat": -0.27
         }
       ],
-      "theme": "Historic coves"
+      "theme": "Historic coves",
+      "peak": false,
+      "compact": false
     },
     {
       "day": 4,
@@ -273,7 +279,9 @@
           "lat": -0.72
         }
       ],
-      "theme": "Mangroves & lava"
+      "theme": "Mangroves & lava",
+      "peak": false,
+      "compact": false
     },
     {
       "day": 5,
@@ -321,7 +329,9 @@
           "lat": -0.41
         }
       ],
-      "theme": "Red sand"
+      "theme": "Red sand",
+      "peak": false,
+      "compact": false
     },
     {
       "day": 6,
@@ -369,7 +379,9 @@
           "lat": -0.3
         }
       ],
-      "theme": "Pinnacle Rock"
+      "theme": "Pinnacle Rock",
+      "peak": true,
+      "compact": false
     },
     {
       "day": 7,
@@ -417,7 +429,9 @@
           "lat": -0.51
         }
       ],
-      "theme": "Conservation"
+      "theme": "Conservation",
+      "peak": false,
+      "compact": false
     },
     {
       "day": 8,
@@ -464,7 +478,9 @@
           "lat": -0.45
         }
       ],
-      "theme": "Seabird cliffs"
+      "theme": "Seabird cliffs",
+      "peak": false,
+      "compact": true
     }
   ],
   "faqs": [
