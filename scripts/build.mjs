@@ -175,16 +175,17 @@ const mapSvg = `<svg class="map" viewBox="0 0 ${W} ${H}" role="group" aria-label
 // ---------- HTML partials ----------
 // Responsive image: srcset from the pre-rendered widths, explicit dimensions to avoid layout shift.
 const img = (im, { eager = false, sizes = '100vw', cls = '' } = {}) => {
+  // eager: fetchpriority high + no lazy; 'soon': no lazy but normal priority.
   const widths = im.widths || [];
   const base = im.src.replace(/-\d+\.webp$/, '');
   const srcset = widths.length > 1 ? ` srcset="${widths.map((w) => `${base}-${w}.webp ${w}w`).join(', ')}" sizes="${sizes}"` : '';
-  return `<img src="${esc(im.src)}"${srcset} alt="${esc(im.alt)}" width="${im.width}" height="${im.height}"${cls ? ` class="${cls}"` : ''}${eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"'}>`;
+  return `<img src="${esc(im.src)}"${srcset} alt="${esc(im.alt)}" width="${im.width}" height="${im.height}"${cls ? ` class="${cls}"` : ''}${eager === true ? ' fetchpriority="high" decoding="async"' : eager === 'soon' ? ' decoding="async"' : ' loading="lazy" decoding="async"'}>`;
 };
 
 const dayHtml = (d) => `
         <article class="day" id="day-${d.day}" data-day="${d.day}">
           <figure class="day__media">
-            ${img(d.image, { sizes: '(min-width: 64rem) 55vw, 100vw' })}
+            ${img(d.image, { sizes: '(min-width: 64rem) 55vw, 100vw', eager: false })}
             <figcaption class="day__num" aria-hidden="true"><span>Day</span>${pad(d.day)}</figcaption>
           </figure>
           <div class="day__text">
@@ -219,6 +220,18 @@ const breadcrumbHtml = `
 const allImages = [page.heroImage, ...days.map((d) => d.image), ship.image, ...wildlife];
 const credits = [...new Map(allImages.map((im) => [im.name, im])).values()]
   .map((im) => `<li><a href="${esc(im.credit.source)}" rel="noopener">${esc(im.credit.title.replace(/\.(jpe?g|JPG)$/, ''))}</a> by ${esc(im.credit.artist || 'unknown')}, ${esc(im.credit.license)}</li>`).join('');
+
+
+// Logo: a porthole/compass ring framing Pinnacle Rock over a horizon line, with the wordmark.
+const logoSvg = `<svg class="logo__mark" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
+      <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.25" />
+      <circle cx="24" cy="24" r="17.5" fill="none" stroke="currentColor" stroke-width=".6" opacity=".55" />
+      <path d="M11 29.5h26" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+      <path d="M14 29.5c2.5-1.6 4.2-1.6 6.5 0 2.3 1.6 4 1.6 6.5 0 2.3-1.6 4-1.6 6.5 0" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".8" />
+      <path d="M20.5 29.5l3.2-13.5 1.6 3.2 1.2-1.6 2.9 11.9z" fill="currentColor" />
+      <circle cx="31.5" cy="17" r="2" fill="var(--copper, #c18a59)" />
+    </svg>`;
+const logoHtml = (tag, attrs) => `<${tag} class="logo"${attrs}>${logoSvg}<span class="logo__text"><span class="logo__name">Galapagos George</span><span class="logo__sub">M/V <span aria-hidden="true">·</span> Expedition cruise ship</span></span></${tag}>`;
 
 // H1 with the itinerary name in italic for rhythm; the text content is unchanged.
 const h1Html = esc(page.h1).replace('Western &amp; Central Islands', '<em>Western &amp; Central Islands</em>');
@@ -261,7 +274,7 @@ ${jsonLdText}
   <a class="skip" href="#itinerary">Skip to itinerary</a>
   <header class="site-header">
     <div class="wrap site-header__inner">
-      <a class="logo" href="/" aria-label="${esc(site.name)} home"><span class="logo__mv">M/V</span> Galapagos George</a>
+      ${logoHtml("a", ` href="/" aria-label="${esc(site.name)} home"`)}
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="/the-ship/">The Ship</a></li>
@@ -394,7 +407,7 @@ ${jsonLdText}
 
   <footer class="site-footer">
     <div class="wrap site-footer__inner">
-      <p class="logo"><span class="logo__mv">M/V</span> Galapagos George</p>
+      ${logoHtml("p", "")}
       <nav aria-label="Footer">
         <ul>
           <li><a href="/">Home</a></li>
@@ -418,7 +431,7 @@ const placeholder = (title, body, path) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | ${esc(site.name)}</title><meta name="robots" content="noindex, follow">
 <link rel="canonical" href="${abs(path)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css?v=${ver}"></head>
-<body class="placeholder"><header class="site-header"><div class="wrap site-header__inner"><a class="logo" href="/"><span class="logo__mv">M/V</span> Galapagos George</a></div></header>
+<body class="placeholder"><header class="site-header"><div class="wrap site-header__inner">${logoHtml("a", ` href="/"`)}</div></header>
 <main class="wrap section"><p class="eyebrow">Prototype</p><h1>${esc(title)}</h1>${body}
 <p class="disclaimer">${esc(site.disclaimer)}</p></main></body></html>`;
 

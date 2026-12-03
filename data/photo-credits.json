@@ -108,18 +108,6 @@
   "license": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Fregata_magnificens_-Galapagos,_Ecuador_-male-8.jpg"
  },
- "ship-isabela-volcano": {
-  "widths": [
-   1600,
-   800
-  ],
-  "w": 1600,
-  "h": 1070,
-  "title": "Boats near Isabela Island Galápagos Ecuador DSC00333.JPG",
-  "artist": "Adavyd",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Boats_near_Isabela_Island_Gal%C3%A1pagos_Ecuador_DSC00333.JPG"
- },
  "wild-flightless-cormorant": {
   "widths": [
    900
@@ -174,5 +162,17 @@
   "artist": "Charles J. Sharp",
   "license": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Gal%C3%A1pagos_sea_lions_Isabela.jpg"
+ },
+ "ship-tagus-cove-yacht": {
+  "widths": [
+   1200,
+   800
+  ],
+  "w": 1200,
+  "h": 783,
+  "title": "M Y Eric in Tagus Cove (6519190349).jpg (cropped)",
+  "artist": "Andrew Turner",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:M_Y_Eric_in_Tagus_Cove_(6519190349).jpg"
  }
 }
