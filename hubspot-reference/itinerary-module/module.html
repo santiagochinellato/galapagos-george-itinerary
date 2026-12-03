@@ -9,10 +9,9 @@
 {% set page_url = request.scheme ~ "://" ~ request.domain ~ request.path %}
 
 <section class="hero">
-  {{ module.hero_image.src|resize_image_url(1600) }}
   <img src="{{ module.hero_image.src }}" alt="{{ module.hero_image.alt }}"
        width="{{ module.hero_image.width }}" height="{{ module.hero_image.height }}" fetchpriority="high">
-  <h1>{{ module.trip_name }} aboard the {{ content.widgets.ship_name.body.value|default("M/V Galapagos George") }}</h1>
+  <h1>{{ module.trip_name }} aboard the {{ module.ship_name }}</h1>
   {{ module.intro }}
 </section>
 
@@ -41,6 +40,7 @@
 
 {# JSON-LD generated from the same fields. HubSpot renders this server-side, so
    Googlebot gets the structured data in the initial HTML, like the static build. #}
+{# WebPage and BreadcrumbList are emitted once by the base template; the module adds the itinerary entities. #}
 {% require_head %}
 <script type="application/ld+json">
 {

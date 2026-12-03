@@ -1,178 +1,165 @@
 {
- "hero-bartolome": {
-  "widths": [
-   1920,
-   1200,
-   800
-  ],
-  "w": 1920,
-  "h": 1280,
-  "title": "Bartolome Island, Galapagos (50122421803).jpg",
-  "artist": "kuhnmi",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Bartolome_Island,_Galapagos_(50122421803).jpg"
- },
- "day-1-santa-cruz-tortoise": {
-  "widths": [
-   1600,
-   800
-  ],
-  "w": 1600,
-  "h": 1067,
-  "title": "Santa Cruz giant tortoise 01.jpg",
-  "artist": "Bernard Gagnon",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Santa_Cruz_giant_tortoise_01.jpg"
- },
- "day-2-fernandina-marine-iguana": {
-  "widths": [
-   1600,
-   800
-  ],
-  "w": 1600,
-  "h": 1071,
-  "title": "Marine Iguana, Fernandina, Punta Espinosa.jpg",
-  "artist": "putneymark",
-  "license": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Marine_Iguana,_Fernandina,_Punta_Espinosa.jpg"
- },
- "day-3-tagus-cove": {
-  "widths": [
-   1600,
-   800
-  ],
-  "w": 1600,
-  "h": 1067,
-  "title": "Blue-footed booby, Tagus Cove, Isabela Island, Galapagos - panoramio.jpg",
-  "artist": "David Broad",
-  "license": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Blue-footed_booby,_Tagus_Cove,_Isabela_Island,_Galapagos_-_panoramio.jpg"
- },
- "day-4-moreno-point-flamingo": {
-  "widths": [
-   1600,
-   800
-  ],
-  "w": 1600,
-  "h": 1067,
-  "title": "American flamingo in Galápagos (Phoenicopterus ruber).jpg",
-  "artist": "E bailey",
-  "license": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:American_flamingo_in_Gal%C3%A1pagos_(Phoenicopterus_ruber).jpg"
- },
- "day-5-rabida-red-beach": {
-  "widths": [
-   1600,
-   800
-  ],
-  "w": 1600,
-  "h": 1067,
-  "title": "318 Rabida - lake and red beach.jpg",
-  "artist": "Ekki3",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:318_Rabida_-_lake_and_red_beach.jpg"
- },
- "day-6-bartolome-pinnacle-rock": {
-  "widths": [
-   1600,
-   800
-  ],
-  "w": 1600,
-  "h": 1026,
-  "title": "Bartolomé Island Pinnacle Rock.jpg",
-  "artist": "Cayambe",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Island_Pinnacle_Rock.jpg"
- },
- "day-7-darwin-station-tortoise": {
-  "widths": [
-   1600,
-   800
-  ],
-  "w": 1600,
-  "h": 1200,
-  "title": "Diego at the Charles Darwin Research Station 01.jpg",
-  "artist": "Kaldari",
-  "license": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Diego_at_the_Charles_Darwin_Research_Station_01.jpg"
- },
- "day-8-north-seymour-frigatebird": {
-  "widths": [
-   1600,
-   800
-  ],
-  "w": 1600,
-  "h": 1060,
-  "title": "Fregata magnificens -Galapagos, Ecuador -male-8.jpg",
-  "artist": "Andrew Turner",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Fregata_magnificens_-Galapagos,_Ecuador_-male-8.jpg"
- },
- "wild-flightless-cormorant": {
-  "widths": [
-   900
-  ],
-  "w": 900,
-  "h": 756,
-  "title": "Flightless cormorant (Phalacrocorax harrisi) drying wings.jpg",
-  "artist": "Charles J. Sharp",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Flightless_cormorant_(Phalacrocorax_harrisi)_drying_wings.jpg"
- },
- "wild-blue-footed-booby": {
-  "widths": [
-   900
-  ],
-  "w": 900,
-  "h": 603,
-  "title": "Piquero patiazul (Sula nebouxii), Las Bachas, isla Santa Cruz, islas Galápagos, Ecuador, 2015-07-23, DD 09.jpg",
-  "artist": "Diego Delso",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Piquero_patiazul_(Sula_nebouxii),_Las_Bachas,_isla_Santa_Cruz,_islas_Gal%C3%A1pagos,_Ecuador,_2015-07-23,_DD_09.jpg"
- },
- "wild-galapagos-hawk": {
-  "widths": [
-   900
-  ],
-  "w": 900,
-  "h": 600,
-  "title": "Galapagos hawk 01.jpg",
-  "artist": "Bernard Gagnon",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Galapagos_hawk_01.jpg"
- },
- "wild-galapagos-penguin": {
-  "widths": [
-   900
-  ],
-  "w": 900,
-  "h": 615,
-  "title": "189 365 Galapagos Penguin - Spheniscus mendiculus, Fernandina Island, Galapagos, Ecuador, July 8, 2021 (51329133046).jpg",
-  "artist": "Judy Gallagher",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:189_365_Galapagos_Penguin_-_Spheniscus_mendiculus,_Fernandina_Island,_Galapagos,_Ecuador,_July_8,_2021_(51329133046).jpg"
- },
- "wild-sea-lions": {
-  "widths": [
-   900
-  ],
-  "w": 900,
-  "h": 600,
-  "title": "Galápagos sea lions Isabela.jpg",
-  "artist": "Charles J. Sharp",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Gal%C3%A1pagos_sea_lions_Isabela.jpg"
- },
- "ship-tagus-cove-yacht": {
-  "widths": [
-   1200,
-   800
-  ],
-  "w": 1200,
-  "h": 783,
-  "title": "M Y Eric in Tagus Cove (6519190349).jpg (cropped)",
-  "artist": "Andrew Turner",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:M_Y_Eric_in_Tagus_Cove_(6519190349).jpg"
- }
+  "day-1-santa-cruz-tortoise": {
+    "widths": [
+      1600,
+      800
+    ],
+    "w": 1600,
+    "h": 1067,
+    "title": "Santa Cruz giant tortoise 01.jpg",
+    "artist": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Santa_Cruz_giant_tortoise_01.jpg"
+  },
+  "day-2-fernandina-marine-iguana": {
+    "widths": [
+      1600,
+      800
+    ],
+    "w": 1600,
+    "h": 1071,
+    "title": "Marine Iguana, Fernandina, Punta Espinosa.jpg",
+    "artist": "putneymark",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marine_Iguana,_Fernandina,_Punta_Espinosa.jpg"
+  },
+  "day-3-tagus-cove": {
+    "widths": [
+      1600,
+      800
+    ],
+    "w": 1600,
+    "h": 1067,
+    "title": "Blue-footed booby, Tagus Cove, Isabela Island, Galapagos - panoramio.jpg",
+    "artist": "David Broad",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue-footed_booby,_Tagus_Cove,_Isabela_Island,_Galapagos_-_panoramio.jpg"
+  },
+  "day-4-moreno-point-flamingo": {
+    "widths": [
+      1600,
+      800
+    ],
+    "w": 1600,
+    "h": 1067,
+    "title": "American flamingo in Galápagos (Phoenicopterus ruber).jpg",
+    "artist": "E bailey",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:American_flamingo_in_Gal%C3%A1pagos_(Phoenicopterus_ruber).jpg"
+  },
+  "day-5-rabida-red-beach": {
+    "widths": [
+      1600,
+      800
+    ],
+    "w": 1600,
+    "h": 1067,
+    "title": "318 Rabida - lake and red beach.jpg",
+    "artist": "Ekki3",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:318_Rabida_-_lake_and_red_beach.jpg"
+  },
+  "day-6-bartolome-pinnacle-rock": {
+    "widths": [
+      1600,
+      800
+    ],
+    "w": 1600,
+    "h": 1026,
+    "title": "Bartolomé Island Pinnacle Rock.jpg",
+    "artist": "Cayambe",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Island_Pinnacle_Rock.jpg"
+  },
+  "day-7-darwin-station-tortoise": {
+    "widths": [
+      1600,
+      800
+    ],
+    "w": 1600,
+    "h": 1200,
+    "title": "Diego at the Charles Darwin Research Station 01.jpg",
+    "artist": "Kaldari",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Diego_at_the_Charles_Darwin_Research_Station_01.jpg"
+  },
+  "day-8-north-seymour-frigatebird": {
+    "widths": [
+      1600,
+      800
+    ],
+    "w": 1600,
+    "h": 1060,
+    "title": "Fregata magnificens -Galapagos, Ecuador -male-8.jpg",
+    "artist": "Andrew Turner",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fregata_magnificens_-Galapagos,_Ecuador_-male-8.jpg"
+  },
+  "wild-flightless-cormorant": {
+    "widths": [
+      900
+    ],
+    "w": 900,
+    "h": 756,
+    "title": "Flightless cormorant (Phalacrocorax harrisi) drying wings.jpg",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Flightless_cormorant_(Phalacrocorax_harrisi)_drying_wings.jpg"
+  },
+  "wild-blue-footed-booby": {
+    "widths": [
+      900
+    ],
+    "w": 900,
+    "h": 603,
+    "title": "Piquero patiazul (Sula nebouxii), Las Bachas, isla Santa Cruz, islas Galápagos, Ecuador, 2015-07-23, DD 09.jpg",
+    "artist": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Piquero_patiazul_(Sula_nebouxii),_Las_Bachas,_isla_Santa_Cruz,_islas_Gal%C3%A1pagos,_Ecuador,_2015-07-23,_DD_09.jpg"
+  },
+  "wild-galapagos-hawk": {
+    "widths": [
+      900
+    ],
+    "w": 900,
+    "h": 600,
+    "title": "Galapagos hawk 01.jpg",
+    "artist": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Galapagos_hawk_01.jpg"
+  },
+  "wild-galapagos-penguin": {
+    "widths": [
+      900
+    ],
+    "w": 900,
+    "h": 615,
+    "title": "189 365 Galapagos Penguin - Spheniscus mendiculus, Fernandina Island, Galapagos, Ecuador, July 8, 2021 (51329133046).jpg",
+    "artist": "Judy Gallagher",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:189_365_Galapagos_Penguin_-_Spheniscus_mendiculus,_Fernandina_Island,_Galapagos,_Ecuador,_July_8,_2021_(51329133046).jpg"
+  },
+  "wild-sea-lions": {
+    "widths": [
+      900
+    ],
+    "w": 900,
+    "h": 600,
+    "title": "Galápagos sea lions Isabela.jpg",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gal%C3%A1pagos_sea_lions_Isabela.jpg"
+  },
+  "ship-tagus-cove-yacht": {
+    "widths": [
+      1200,
+      800
+    ],
+    "w": 1200,
+    "h": 783,
+    "title": "M Y Eric in Tagus Cove (6519190349).jpg (cropped)",
+    "artist": "Andrew Turner",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:M_Y_Eric_in_Tagus_Cove_(6519190349).jpg"
+  }
 }

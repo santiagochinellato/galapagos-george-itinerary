@@ -10,7 +10,6 @@ import { fileURLToPath } from 'node:url';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const data = JSON.parse(readFileSync(join(root, 'data', 'itinerary.json'), 'utf8'));
 const { site, page, trip, days, faqs, map, ship, wildlife } = data;
-page.heroImage = { ...days[1].image };
 // Coordinates as a log writes them: 0°16′S 91°26′W
 const dms = (lat, lon) => { const f = (v, pos, neg) => { const a = Math.abs(v); const d = Math.floor(a); const m = Math.round((a - d) * 60); return `${d}°${String(m).padStart(2, '0')}′${v >= 0 ? pos : neg}`; }; return `${f(lat, 'N', 'S')} ${f(lon, 'E', 'W')}`; };
 const plateline = (d) => { const s = d.sites[d.plateSite || 0]; return `Day ${pad(d.day)} <span class="sep" aria-hidden="true">·</span> ${esc(dms(s.lat, s.lon))} <span class="sep" aria-hidden="true">·</span> ${esc(d.plateTime)} <span class="sep" aria-hidden="true">·</span> ${esc(s.name)}`; };
@@ -67,7 +66,7 @@ const touristTrip = {
   subTrip: days.map((d) => ({
     '@type': 'TouristTrip',
     name: `Day ${d.day}: ${d.title}`,
-    description: d.activities.join(' '),
+    description: d.activities.join('. ') + '.',
   })),
   offers: { '@id': pageUrl + '#offer' },
 };
@@ -77,7 +76,7 @@ const product = {
   '@id': pageUrl + '#product',
   name: trip.name + ' aboard the ' + trip.shipName,
   description: page.metaDescription,
-  image: [abs(page.heroImage.src), ...days.slice(0, 3).map((d) => abs(d.image.src))],
+  image: [...new Set([page.heroImage.src, ...days.map((d) => d.image.src)])].slice(0, 4).map(abs),
   brand: { '@type': 'Brand', name: site.brand },
   sku: 'GG-W8',
   category: 'Galapagos cruises',
@@ -231,10 +230,9 @@ const credits = [...new Map(allImages.map((im) => [im.name, im])).values()]
   .map((im) => `<li><a href="${esc(im.credit.source)}" rel="noopener">${esc(im.credit.title.replace(/\.(jpe?g|JPG)$/, ''))}</a> by ${esc(im.credit.artist || 'unknown')}, ${esc(im.credit.license)}</li>`).join('');
 
 
-// Logo: the operator's own mark, supplied by the user (served at half its pixel size for retina).
+// Logo: the operator's mark, served at half its pixel size for retina.
 const logoHtml = (tag, attrs) => `<${tag} class="logo"${attrs}><img src="/images/logo-go-galapagos.webp" alt="GO Galápagos Ecuador" width="516" height="96" decoding="async" fetchpriority="low"></${tag}>`;
 
-// H1 with the itinerary name in italic for rhythm; the text content is unchanged.
 const h1Html = esc(page.h1);
 
 const html = `<!DOCTYPE html>
@@ -278,9 +276,9 @@ ${jsonLdText}
       ${logoHtml("a", ` href="/" aria-label="${esc(site.name)} home"`)}
       <nav class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="/the-ship/">The Ship</a></li>
+          <li><a href="/galapagos-cruises/galapagos-george/">The Ship</a></li>
           <li><a href="/itineraries/" aria-current="true">Itineraries</a></li>
-          <li><a href="/blog/">Journal</a></li>
+          <li><a href="/blog/">Blog</a></li>
           <li><a class="btn btn--line" href="#request-quote">Check availability</a></li>
         </ul>
       </nav>
@@ -356,7 +354,7 @@ ${jsonLdText}
       <div class="wrap vessel__grid">
         <figure class="vessel__plate">
           ${img(ship.image, { sizes: '(min-width: 64rem) 50vw, 100vw' })}
-          <figcaption class="dataline dataline--plate">${esc(trip.shipName)} <span class="sep" aria-hidden="true">·</span> Tagus Cove, Isabela</figcaption>
+          <figcaption class="dataline dataline--plate">Tagus Cove, Isabela <span class="sep" aria-hidden="true">·</span> Vessel shown is not the George</figcaption>
         </figure>
         <div class="vessel__text">
           <h2 id="ship-title">The vessel</h2>
@@ -416,9 +414,10 @@ ${jsonLdText}
       <nav aria-label="Footer">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/the-ship/">The Ship</a></li>
+          <li><a href="/galapagos-cruises/">Cruises</a></li>
+          <li><a href="/galapagos-cruises/galapagos-george/">The Ship</a></li>
           <li><a href="/itineraries/">Itineraries</a></li>
-          <li><a href="/blog/">Journal</a></li>
+          <li><a href="/blog/">Blog</a></li>
         </ul>
       </nav>
       <p class="disclaimer">${esc(site.disclaimer)}</p>
@@ -447,9 +446,10 @@ writeFileSync(join(dist, page.slug, 'index.html'), html);
 writeFileSync(join(dist, 'index.html'), placeholder('M/V Galapagos George', `<p>Placeholder home page for the prototype. The indexable page is the <a href="/${page.slug}/">${esc(trip.name)}</a>.</p>`, '/'));
 mkdirSync(join(dist, 'itineraries'), { recursive: true });
 writeFileSync(join(dist, 'itineraries', 'index.html'), placeholder('Itineraries', `<ul><li><a href="/${page.slug}/">${esc(trip.name)}</a></li></ul>`, '/itineraries/'));
-for (const p of ['the-ship', 'blog']) {
+// Same URL architecture as the proposal: /galapagos-cruises/ (hub) → /galapagos-cruises/<ship>/ → /itineraries/<slug>/.
+for (const [p, title] of [['galapagos-cruises', 'Galapagos Cruises'], ['galapagos-cruises/galapagos-george', 'M/V Galapagos George'], ['blog', 'Blog']]) {
   mkdirSync(join(dist, p), { recursive: true });
-  writeFileSync(join(dist, p, 'index.html'), placeholder(p === 'blog' ? 'Journal' : 'The Ship', `<p>Placeholder page, not part of the prototype scope. Back to the <a href="/${page.slug}/">itinerary</a>.</p>`, `/${p}/`));
+  writeFileSync(join(dist, p, 'index.html'), placeholder(title, `<p>Placeholder page, not part of the prototype scope. Back to the <a href="/${page.slug}/">itinerary</a>.</p>`, `/${p}/`));
 }
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>

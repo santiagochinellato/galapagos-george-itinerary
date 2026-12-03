@@ -26,21 +26,20 @@
       }
     ],
     "heroImage": {
-      "name": "hero-bartolome",
-      "src": "/images/hero-bartolome-1920.webp",
+      "name": "day-2-fernandina-marine-iguana",
+      "src": "/images/day-2-fernandina-marine-iguana-1600.webp",
       "widths": [
-        1920,
-        1200,
+        1600,
         800
       ],
-      "alt": "Panoramic view from the Bartolomé summit over Pinnacle Rock, the twin golden beaches and the volcanic cones of Santiago Island under a clear sky",
-      "width": 1920,
-      "height": 1280,
+      "alt": "Two marine iguanas basking on moss-covered lava at Espinoza Point, Fernandina Island, with the sea behind them",
+      "width": 1600,
+      "height": 1071,
       "credit": {
-        "artist": "kuhnmi",
-        "license": "CC BY 2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Bartolome_Island,_Galapagos_(50122421803).jpg",
-        "title": "Bartolome Island, Galapagos (50122421803).jpg"
+        "artist": "putneymark",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Marine_Iguana,_Fernandina,_Punta_Espinosa.jpg",
+        "title": "Marine Iguana, Fernandina, Punta Espinosa.jpg"
       }
     }
   },
@@ -293,7 +292,7 @@
         },
         {
           "name": "Moreno Point",
-          "lon": -91.0,
+          "lon": -91,
           "lat": -0.72
         }
       ],
@@ -953,7 +952,7 @@
         1200,
         800
       ],
-      "alt": "Small expedition yacht anchored in the still water of Tagus Cove at dusk, below the sunlit volcanic slopes of Isabela Island",
+      "alt": "Expedition vessel anchored in the still water of Tagus Cove at dusk, below the sunlit volcanic slopes of Isabela Island",
       "width": 1200,
       "height": 783,
       "credit": {

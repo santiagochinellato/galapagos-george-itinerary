@@ -7,6 +7,13 @@
     "default": "8-Day Galapagos Cruise: Western & Central Islands"
   },
   {
+    "name": "ship_name",
+    "label": "Ship name",
+    "type": "text",
+    "required": true,
+    "default": "M/V Galapagos George"
+  },
+  {
     "name": "duration_days",
     "label": "Duration (days)",
     "type": "number",
