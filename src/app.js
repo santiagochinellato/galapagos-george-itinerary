@@ -18,7 +18,7 @@
   });
 
   // --- Map <-> itinerary sync ---
-  var days = document.querySelectorAll('.day[data-day]');
+  var days = document.querySelectorAll('.entry[data-day]');
   var markers = document.querySelectorAll('.map__marker');
   var segs = document.querySelectorAll('.map__seg');
   var navItems = document.querySelectorAll('.daynav__item');

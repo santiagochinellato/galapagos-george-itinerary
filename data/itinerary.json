@@ -3,7 +3,7 @@
     "name": "M/V Galapagos George",
     "baseUrl": "https://galapagos-george.vercel.app",
     "brand": "Galapagos George Cruises",
-    "disclaimer": "Prototype built for a technical case study. The M/V Galapagos George is a fictional vessel; prices, dates and ship data are illustrative. Photographs are by their credited authors under Creative Commons licenses and do not depict this vessel or its operator."
+    "disclaimer": "Prototype built for a technical case study. The M/V Galapagos George is a fictional vessel; prices, dates, landing times and ship data are illustrative. Coordinates mark real visitor sites. Photographs are by their credited authors under Creative Commons licenses and do not depict this vessel or its operator."
   },
   "page": {
     "slug": "itineraries/8-day-galapagos-cruise-western-islands",
@@ -131,7 +131,10 @@
       "theme": "Highlands",
       "markerSite": 1,
       "peak": false,
-      "compact": true
+      "compact": true,
+      "landingTime": "13:00",
+      "logNote": "Embarkation and first landing",
+      "sighting": "Giant tortoises"
     },
     {
       "day": 2,
@@ -181,7 +184,10 @@
       ],
       "theme": "Volcanic west",
       "peak": true,
-      "compact": false
+      "compact": false,
+      "landingTime": "06:45",
+      "logNote": "First western landing",
+      "sighting": "Flightless cormorant"
     },
     {
       "day": 3,
@@ -231,7 +237,10 @@
       ],
       "theme": "Historic coves",
       "peak": false,
-      "compact": false
+      "compact": false,
+      "landingTime": "07:15",
+      "logNote": "Isabela, west coast",
+      "sighting": "Land iguana"
     },
     {
       "day": 4,
@@ -281,7 +290,10 @@
       ],
       "theme": "Mangroves & lava",
       "peak": false,
-      "compact": false
+      "compact": false,
+      "landingTime": "07:00",
+      "logNote": "Southern Isabela",
+      "sighting": "American flamingo"
     },
     {
       "day": 5,
@@ -331,7 +343,10 @@
       ],
       "theme": "Red sand",
       "peak": false,
-      "compact": false
+      "compact": false,
+      "landingTime": "07:00",
+      "logNote": "Return east",
+      "sighting": "Galapagos fur seal"
     },
     {
       "day": 6,
@@ -381,7 +396,10 @@
       ],
       "theme": "Pinnacle Rock",
       "peak": true,
-      "compact": false
+      "compact": false,
+      "landingTime": "06:30",
+      "logNote": "Summit climb at dawn",
+      "sighting": "Galapagos penguin"
     },
     {
       "day": 7,
@@ -431,7 +449,10 @@
       ],
       "theme": "Conservation",
       "peak": false,
-      "compact": false
+      "compact": false,
+      "landingTime": "08:00",
+      "logNote": "Conservation and town",
+      "sighting": "Giant tortoise hatchlings"
     },
     {
       "day": 8,
@@ -480,7 +501,10 @@
       ],
       "theme": "Seabird cliffs",
       "peak": false,
-      "compact": true
+      "compact": true,
+      "landingTime": "06:30",
+      "logNote": "Last landing and disembarkation",
+      "sighting": "Magnificent frigatebird"
     }
   ],
   "faqs": [
